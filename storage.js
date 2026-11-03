@@ -1,7 +1,17 @@
-const DB='weekly-todo-v1';
-let db;
-export async function openStore(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB,1);req.onupgradeneeded=()=>req.result.createObjectStore('state');req.onsuccess=()=>{db=req.result;db.onversionchange=()=>db.close();resolve();};req.onerror=()=>reject(req.error);req.onblocked=()=>reject(new Error('ほかのタブを閉じて、もう一度開いてね。'));});}
-export async function loadState(){return new Promise((resolve,reject)=>{const tx=db.transaction('state','readonly'),r=tx.objectStore('state').get('main');r.onsuccess=()=>resolve(r.result??null);r.onerror=()=>reject(r.error);});}
-export async function saveState(value){return new Promise((resolve,reject)=>{const tx=db.transaction('state','readwrite');tx.objectStore('state').put(value,'main');tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('保存が中断されたよ。'));});}
-// A lock spans load, mutation and commit, preventing stale tabs from overwriting data.
-export async function withWriteLock(fn){return navigator.locks?navigator.locks.request('weekly-todo-write',fn):fn();}
+import * as legacy from './legacy-storage.js';
+import {openLocal} from './sync/local.js';
+import {checked} from './sync/model.js';
+export {withWriteLock} from './legacy-storage.js';
+let engine;
+export function connectStorage(value){engine=value;}
+export async function openStore(){await legacy.openStore();await openLocal();}
+export function scopeToken(){return engine?.token()||{mode:'legacy'};}
+export function assertScope(t){engine?.assert(t);}
+export async function loadState(t=scopeToken()){assertScope(t);if(t.mode==='legacy'){const value=await legacy.loadState();assertScope(t);return value;}if(t.mode==='account')return engine.load(t);return null;}
+export async function saveState(value,t=scopeToken()){assertScope(t);if(t.mode!=='legacy')throw new Error('アカウントの保存には変更処理を使ってね');await legacy.saveState(checked(value));assertScope(t);}
+export async function mutateState(fn,fallback,t=scopeToken()){
+  assertScope(t);if(t.mode==='account')return engine.mutate(fn,t);
+  if(t.mode!=='legacy')throw new Error('ログインを確認してね');
+  return legacy.withWriteLock(async()=>{assertScope(t);const current=await legacy.loadState();assertScope(t);const next=checked(current||fallback);fn(next);const safe=checked(next);await legacy.saveState(safe);assertScope(t);return safe;});
+}
+export async function loadLegacy(){return legacy.loadState();}

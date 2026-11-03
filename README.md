@@ -1,9 +1,15 @@
-# ひとつずつ。独立版PWA v1.3.1
+# 開発状態について
+
+このブランチはFirebase同期の開発版。現在の公開mainは変更していない。Firebase Consoleの実設定と現行Rulesを確認できていないため、`firebase-config.js` はnull/falseで接続を無効にしている。実Firebase・実機・独立HTTPS試用環境・GitHub push/PRは未完了。詳細と再開手順は [HANDOFF.md](./HANDOFF.md) を参照。
+
+開発・確認：`npm ci` → `npm test` → `npm run build`。Java 21以上で `npm run test:rules`。`dist/` が独立PWAの配布物。ルートにもオフライン用SDKバンドルを同梱しており、GitHub Pagesの静的構成を維持できる。`npm run build` はアプリの配布物とService Workerのキャッシュ識別子を更新する。
+
+# ひとつずつ。独立版PWA v2.0 開発版
 
 https://bochibochi4646-ux.github.io/-hitotsuzutsu-pwa/
 👆🏻ここから入れる
 
-ビルドやサーバー側プログラムなしで動く週間ToDo。HTML・CSS・JavaScript・画像だけの構成。ログイン・AI API・外部フォント・解析サービス・クラウド同期は使わない。タスクは端末のIndexedDBに保存する。
+ビルドやサーバー側プログラムなしで動く週間ToDo。HTML・CSS・JavaScript・画像だけの構成。未ログインではIndexedDBへ保存。Firebase接続設定を確認して有効化した後は、メールとパスワードによる認証と同一アカウントの端末間同期を利用できる。AI API・外部フォント・解析サービスは使わない。
 
 ## 公開前の準備：今のタスクを引き継ぐ
 

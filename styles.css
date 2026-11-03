@@ -24,3 +24,6 @@ dialog{width:min(440px,calc(100vw - 32px));padding:0;border:1px solid var(--bord
 .ring-label span{font-size:8px;line-height:1.3;letter-spacing:.05em;text-align:center;max-width:70%}
 @media(max-width:650px){.ring-label span{font-size:7px;line-height:1.2;letter-spacing:.03em}}
 @media(prefers-reduced-motion:reduce){.confetti-layer{display:none}}
+
+/* Account controls follow the original palette and responsive layout. */
+.sync-gate{max-width:720px;margin:5vh auto;padding:24px;line-height:1.9}.sync-gate .panel{margin-top:24px}.account-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.sync-check{display:flex;align-items:center;gap:10px;margin:20px 0}.account-panel{overflow-wrap:anywhere}.sync-gate h1{font-size:1.6rem}
