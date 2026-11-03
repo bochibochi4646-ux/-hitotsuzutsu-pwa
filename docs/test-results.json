@@ -1,8 +1,15 @@
 {
   "date_jst": "2026-11-04",
   "base_main": "dbc3a90937c005a363305cdca0fea0e22b611319",
-  "logic_and_fake_indexeddb": {"passed": 41, "failed": 0},
-  "firestore_and_auth_emulators": {"project": "demo-hitotsuzutsu", "passed": 15, "failed": 0},
+  "logic_and_fake_indexeddb": {
+    "passed": 41,
+    "failed": 0
+  },
+  "firestore_and_auth_emulators": {
+    "project": "demo-hitotsuzutsu",
+    "passed": 15,
+    "failed": 0
+  },
   "rules_playground": "not_run",
   "real_firebase_sdk": "not_run_config_and_current_rules_unverified",
   "desktop_browser": "local_HTTP_original_UI_add_complete_progress_reload_settings_checked",
@@ -10,8 +17,11 @@
   "android_chrome": "not_run",
   "installed_pwa": "not_run",
   "separate_https_trial": "not_deployed",
-  "github_branch_creation": "failed_403_integration_forbidden",
-  "github_push": "failed_no_cli_authentication",
-  "pull_request": "not_created",
-  "production_changes": "none"
+  "github_branch_creation": "succeeded_after_permission_update",
+  "github_push": "cli_authentication_unavailable",
+  "pull_request": "https://github.com/bochibochi4646-ux/-hitotsuzutsu-pwa/pull/1",
+  "production_changes": "none",
+  "github_save": "succeeded_via_connector_api_tree_verified",
+  "implementation_commit": "a708723d9a59f9e6fff1c07cf2a6788ef1dec6e9",
+  "firebase_console": "Google_reauthentication_waiting_for_user_takeover"
 }

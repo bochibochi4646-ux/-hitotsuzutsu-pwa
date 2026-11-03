@@ -9,14 +9,16 @@
 - 新しいローカルブランチ：`work/firebase-sync-v2-20261104`
 - `feat/firebase-sync` や以前のZIP・パッチ・bundleは取得も流用もしていない。
 - main、GitHub Pagesの公開元・設定、実Firebase、既存端末の実データは変更していない。
-- GitHub APIでのブランチ作成：403 `Resource not accessible by integration`。
-- Git push：`could not read Username for 'https://github.com': No such device or address`。**リモート保存・PR作成は未完了。**
+- 再開後のGitHub APIでのブランチ作成：成功。初回の403は権限変更後に解消した。
+- CLIのGit pushは引き続き認証情報不足。GitHub連携APIで全ソースを保存した。ローカルとリモートのtree SHA一致を確認。**GitHub保存済み・draft PR作成済み。**
+- PR：https://github.com/bochibochi4646-ux/-hitotsuzutsu-pwa/pull/1
+- 実装コミット：`a708723d9a59f9e6fff1c07cf2a6788ef1dec6e9`。元のローカルコミット `211fd57` は `checkpoint/local-211fd57` タグで保管。API経由で作成したためコミットSHAは変わったが、全ファイルのtree SHA `2c243c5ac00dc6d5f693f46c360094cd05569010` は一致した。
 - 現時点のローカルコミットは `git rev-parse HEAD` で確認。復元用アーカイブの `RESTORE.txt` に作成時のSHAを記録する。
 
 ## 本人操作が必要なもの
 
-1. このWorkでFirebaseプラグインを接続し、既存の `todo-c3935` を読める状態にする。秘密の値はチャットへ貼らない。
-2. GitHubのSettings → Applications → Installed GitHub AppsからChatGPT/Codex連携の対象リポジトリと許可を確認する。表示上の `push:true` だけでは書き込み成功とは扱わない。GitHub App側がContentsの書き込みを要求していない場合、リポジトリ選択の変更だけでは直らないので、接続の再認可か本人のGit操作が必要。
+1. FirebaseはこのWorkでは未接続。本人から操作画面引き継ぎの依頼があったため、既存 `todo-c3935` のConsoleを開いた。現在はGoogleのアカウント選択・再ログイン画面。本人へその画面を引き継ぎ、ログイン後に実設定と現行Rulesの確認を再開する。秘密の値はチャットへ貼らない。
+2. GitHubの権限は再開後に書き込み成功を確認済み。GitHubに関する追加の本人操作は現時点では不要。CLI認証を作ったり、秘密トークンを入力する必要もない。
 3. Firebase Consoleで以下を実際に読むまでは接続を有効にしない：プロジェクト番号、Spark、登録WebアプリのappId、Web用config、メール/パスワード認証、承認済みドメイン、DB ID/edition/region、現在のRules。
 4. 現在のRulesを `docs/firestore-rules-before-YYYYMMDD.rules` に退避し、取得時刻・ハッシュ・差分理由を記録。**現行Rulesはまだ取得できていないので、退避済みのファイルは存在しない。** アカウントやDBを新規作成しない。
 5. 現行Rulesとの互換性を確認し、この開発版のRulesを適用する判断をしてから、必要な新パスを有効にする。既存の旧パスのデータは削除しない。今回のRulesを既存Rulesの確認前に本番へ適用しない。
@@ -95,7 +97,7 @@ node scripts/recover.mjs recovery.json --uid 対象UID --generation 対象世代
 | iPad Safari / Android Chrome | 実機未実施 |
 | ホーム画面PWA | 実機未実施 |
 | 異なるホスト名のHTTPS試用環境 | 未配置。内部HTTPプレビューを代替扱いしない |
-| GitHub push / PR | 失敗 / 未作成 |
+| GitHub保存 / PR | 連携APIで保存成功 / draft PR #1作成済み。CLI pushは認証情報不足 |
 
 エミュレーターテストのプロジェクトは `demo-hitotsuzutsu` のみ。本番projectIdでテストを走らせない。
 
@@ -124,7 +126,7 @@ ChatGPTホスティングには配置していない。GitHub Pagesの設定変�
 7. Safari/Chromeの共有メニューからホーム画面へ追加。初回オンラインでオフライン準備を確認後、ホーム画面PWAで起動・編集・終了・再起動・復帰を確認する。
 8. 実FirebaseのSDKでA自身の許可、AからBへの拒否、未認証の拒否、不正形式の拒否を実施。Playgroundの成功だけで代用しない。
 
-本人から結果を受け取るまで実機成功欄を埋めない。接続が復旧したらブランチへpushし、draft PRをmain向けに作る。mainへマージ・本番公開・自動マージは、所有者の明示許可まで行わない。
+本人から結果を受け取るまで実機成功欄を埋めない。開発ブランチはGitHub保存済みで、main向けのdraft PR #1がある。以降の変更もこのブランチだけへ保存し、PRを更新する。mainへマージ・本番公開・自動マージは、所有者の明示許可まで行わない。
 
 ## 費用・制限
 
