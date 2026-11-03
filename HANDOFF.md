@@ -17,14 +17,14 @@
 
 ## 本人操作が必要なもの
 
-1. FirebaseはこのWorkでは未接続。本人から操作画面引き継ぎの依頼があったため、既存 `todo-c3935` のConsoleを開いた。現在はGoogleのアカウント選択・再ログイン画面。本人へその画面を引き継ぎ、ログイン後に実設定と現行Rulesの確認を再開する。秘密の値はチャットへ貼らない。
+1. Googleログインは本人が完了。Firebase Consoleから実設定・認証・承認済みドメイン・Spark・DB・現行Rulesを確認済み。新Rulesを未公開の下書きに入力し、Playground4ケースを確認済み。現在はRulesの「公開」を所有者へ引き継ぐ段階。新規プロジェクト・Webアプリ・DBは作成していない。
 2. GitHubの権限は再開後に書き込み成功を確認済み。GitHubに関する追加の本人操作は現時点では不要。CLI認証を作ったり、秘密トークンを入力する必要もない。
-3. Firebase Consoleで以下を実際に読むまでは接続を有効にしない：プロジェクト番号、Spark、登録WebアプリのappId、Web用config、メール/パスワード認証、承認済みドメイン、DB ID/edition/region、現在のRules。
-4. 現在のRulesを `docs/firestore-rules-before-YYYYMMDD.rules` に退避し、取得時刻・ハッシュ・差分理由を記録。**現行Rulesはまだ取得できていないので、退避済みのファイルは存在しない。** アカウントやDBを新規作成しない。
-5. 現行Rulesとの互換性を確認し、この開発版のRulesを適用する判断をしてから、必要な新パスを有効にする。既存の旧パスのデータは削除しない。今回のRulesを既存Rulesの確認前に本番へ適用しない。
-6. configの実値を取得できたら `firebase-config.js` のnullを実値へ置き換え、`verifiedFirebaseConfig=true` とし、`npm run build`、全テストを再実行する。現状はnull/falseで意図的に無効。仮APIキーは入れていない。
+3. Firebase Consoleでプロジェクト番号、Spark、登録WebアプリのappId、Web用config、メール/パスワード認証、承認済みドメイン、DB ID/edition/region、現行Rulesを照合済み。詳細は `docs/firebase-console-audit-20261104.json`。
+4. 現行Rulesを `docs/firestore-rules-before-20261104.rules` に退避済み。SHA256は `3ccab844c4cd1bc997d22987fd5c3aa501e1d3d9854afa93d70cfc673f8956d8`。新Rulesは旧パスではなく新しい世代・セル・履歴構造を許可するために必要。理由とテスト結果を監査JSONに記録済み。旧Rulesは退避資料としてだけ保持し、今回の同期コードへ流用していない。
+5. 旧Rulesは `users/{uid}/entities/{id}` と `users/{uid}/meta/sync` だけを許可し、新実装のパスを拒否するため、今回は新Rulesへ切り替える。旧実装のパスは新Rulesでは許可しない。ConsoleでDBルートが空、Authユーザーが0件であることを試験前に確認。データは削除していない。旧ルールが必要になった場合は退避ファイルから戻せる。
+6. `firebase-config.js` にはConsoleで取得した実値を入力済み。Rules適用が未完了なので、接続の有効化フラグはfalseのまま。所有者がRulesを公開したことを確認後、trueにしてビルド・実Firebase SDK試験・独立HTTPS試用先への配置を進める。仮APIキーは入れていない。
 
-ユーザー提示の前回情報：projectId `todo-c3935`、番号 `566508136001`、Web app `hitotsuzutsu-pwa`、appId `1:566508136001:web:2f31fab5b4241c7e63c8c0`、authDomain `todo-c3935.firebaseapp.com`、DB `(default)` / Standard / `asia-northeast1`。これらは**今回Consoleで再確認した情報ではない**。
+ユーザー提示の前回情報：projectId `todo-c3935`、番号 `566508136001`、Web app `hitotsuzutsu-pwa`、appId `1:566508136001:web:2f31fab5b4241c7e63c8c0`、authDomain `todo-c3935.firebaseapp.com`、DB `(default)` / Standard / `asia-northeast1`。これらは**今回Consoleでも一致を確認した情報**。
 
 ## 実装したもの
 
@@ -91,8 +91,8 @@ node scripts/recover.mjs recovery.json --uid 対象UID --generation 対象世代
 | 追加ロジック・fake IndexedDB | 既存分を含め41件成功。オフライン永続化、UID/世代分離、原子的更新、削除優先、項目競合、フォームの変更差分、大量取り込みを検証 |
 | Firestoreエミュレーター | Auth分を含め15件成功。認可・形式拒否、SDK transaction、競合、履歴、冪等性、復元後の旧世代拒否、購読からのoutbox送信を検証 |
 | Authエミュレーター | 登録、別UID、ログアウト、再ログイン、再設定メールのSDK呼び出しを検証。実メール受信は未確認 |
-| Rules Playground | 未実施 |
-| 実Firebaseへの認証済みSDK通信 | 未実施。設定実値・現行Rulesの確認待ち |
+| Rules Playground | 新Rules下書きで4ケース成功：本人許可・未認証拒否・他UID拒否・規定外パス拒否。シミュレーションのみ |
+| 実Firebaseへの認証済みSDK通信 | 未実施。実設定と現行Rulesは確認済み。新Rules公開待ち |
 | 開発用Chromeでの画面操作 | タスク追加・完了・進捗・再読込・設定画面を確認。HTTPの内部QA先で、Service Workerは未確認 |
 | iPad Safari / Android Chrome | 実機未実施 |
 | ホーム画面PWA | 実機未実施 |

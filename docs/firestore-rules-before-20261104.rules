@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) { return request.auth != null && request.auth.uid == uid; }
+    function register(r) {
+      return r is map && r.keys().hasOnly(['v', 'n', 'a'])
+        && r.keys().hasAll(['v', 'n', 'a'])
+        && r.n is int && r.n > 0 && r.n <= 9007199254740991
+        && r.a is string && r.a.matches('^[a-zA-Z0-9_-]{1,100}$');
+    }
+    function optional(f, name) { return !(name in f) || register(f[name]); }
+    function entity(d) {
+      return d.keys().hasOnly(['schema', 'fields']) && d.schema == 1
+        && d.fields is map && d.fields.size() > 0
+        && d.fields.keys().hasOnly(['id','name','color','rank','present','kind','order','versions','subjectId','originDate','due','lifecycle','value'])
+        && optional(d.fields, 'id') && optional(d.fields, 'name')
+        && optional(d.fields, 'color') && optional(d.fields, 'rank')
+        && optional(d.fields, 'present') && optional(d.fields, 'kind')
+        && optional(d.fields, 'order') && optional(d.fields, 'versions')
+        && optional(d.fields, 'subjectId') && optional(d.fields, 'originDate')
+        && optional(d.fields, 'due') && optional(d.fields, 'lifecycle')
+        && optional(d.fields, 'value');
+    }
+    match /users/{uid}/entities/{id} {
+      allow read: if owner(uid);
+      allow create, update: if owner(uid)
+        && id.matches('^(subject|template|extra|records|overrides|setting)_[A-Za-z0-9_@-]{1,120}$')
+        && entity(request.resource.data);
+      // Deletions are registers (present=false). Hard deletion would allow an
+      // offline device to resurrect deleted entities when it reconnects.
+      allow delete: if false;
+    }
+    match /users/{uid}/meta/sync {
+      allow read: if owner(uid);
+      allow create: if owner(uid) && request.resource.data == {'schema': 1};
+      allow update, delete: if false;
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
+

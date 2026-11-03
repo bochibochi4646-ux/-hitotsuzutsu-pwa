@@ -1,0 +1,88 @@
+{
+  "verified_date_jst": "2026-11-04",
+  "source": "Firebase Console visible UI, authenticated owner session",
+  "project": {
+    "name": "todo",
+    "projectId": "todo-c3935",
+    "projectNumber": "566508136001",
+    "plan": "Spark",
+    "monthlyPlanPrice": "USD 0"
+  },
+  "webApp": {
+    "nickname": "hitotsuzutsu-pwa",
+    "appId": "1:566508136001:web:2f31fab5b4241c7e63c8c0",
+    "authDomain": "todo-c3935.firebaseapp.com",
+    "publicConfigFile": "firebase-config.js"
+  },
+  "authentication": {
+    "emailPasswordEnabled": true,
+    "existingUsersVisibleBeforeTesting": 0,
+    "passwordMinimumLength": 6,
+    "passwordMaximumLength": 4096,
+    "passwordEnforcementMode": "notify",
+    "authorizedDomains": [
+      "localhost",
+      "todo-c3935.firebaseapp.com",
+      "todo-c3935.web.app",
+      "bochibochi4646-ux.github.io"
+    ]
+  },
+  "firestore": {
+    "databaseId": "(default)",
+    "location": "asia-northeast1",
+    "edition": "Standard",
+    "mode": "Firestore native",
+    "scheduledBackups": false,
+    "dataRootVisibleBeforeTesting": "empty"
+  },
+  "rulesBefore": {
+    "file": "docs/firestore-rules-before-20261104.rules",
+    "sha256": "3ccab844c4cd1bc997d22987fd5c3aa501e1d3d9854afa93d70cfc673f8956d8",
+    "publishedVersionLabel": "昨日 • 11:00 午後",
+    "allowedOldPaths": [
+      "users/{uid}/entities/{id}",
+      "users/{uid}/meta/sync"
+    ]
+  },
+  "rulesChange": {
+    "reason": "The freshly implemented schema uses users/{uid}/sync/meta and users/{uid}/generations/{generation}/..., which the old applied rules deny. Replace old-only grants with UID-scoped typed cells, immutable audit and generation rules; keep default deny. No stored documents are deleted.",
+    "status": "draft_in_console_waiting_for_owner_publish",
+    "newRulesFile": "firestore.rules",
+    "draftSha256": "3bc8d4a8653bce042260832a096f5e3f248dd304ce036090d22b2c6f15b822ad",
+    "consoleDraftMatchesSource": true,
+    "emulatorTestsPassed": 15,
+    "logicTestsPassed": 41
+  },
+  "trialHttpsOrigin": null,
+  "productionPagesChanged": false,
+  "rulesPlayground": {
+    "type": "simulation_only_not_real_authenticated_SDK",
+    "rulesState": "unpublished_draft",
+    "checks": [
+      {
+        "method": "get",
+        "path": "users/work-sim-A/sync/meta",
+        "authUid": null,
+        "result": "denied"
+      },
+      {
+        "method": "get",
+        "path": "users/work-sim-A/sync/meta",
+        "authUid": "work-sim-A",
+        "result": "allowed"
+      },
+      {
+        "method": "get",
+        "path": "users/work-sim-A/sync/meta",
+        "authUid": "work-sim-B",
+        "result": "denied"
+      },
+      {
+        "method": "get",
+        "path": "users/work-sim-A/unknown/doc",
+        "authUid": "work-sim-A",
+        "result": "denied"
+      }
+    ]
+  }
+}

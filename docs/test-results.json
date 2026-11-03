@@ -10,8 +10,12 @@
     "passed": 15,
     "failed": 0
   },
-  "rules_playground": "not_run",
-  "real_firebase_sdk": "not_run_config_and_current_rules_unverified",
+  "rules_playground": {
+    "passed": 4,
+    "failed": 0,
+    "state": "unpublished_rules_simulation_only"
+  },
+  "real_firebase_sdk": "not_run_waiting_for_rules_publish",
   "desktop_browser": "local_HTTP_original_UI_add_complete_progress_reload_settings_checked",
   "ipad_safari": "not_run",
   "android_chrome": "not_run",
@@ -23,5 +27,6 @@
   "production_changes": "none",
   "github_save": "succeeded_via_connector_api_tree_verified",
   "implementation_commit": "a708723d9a59f9e6fff1c07cf2a6788ef1dec6e9",
-  "firebase_console": "Google_reauthentication_waiting_for_user_takeover"
+  "firebase_console": "verified_project_config_auth_domains_spark_db_and_original_rules",
+  "firebase_rules_status": "draft_waiting_for_owner_publish"
 }
