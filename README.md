@@ -1,5 +1,8 @@
 # ひとつずつ。独立版PWA v1.3.1
 
+https://bochibochi4646-ux.github.io/-hitotsuzutsu-pwa/
+👆🏻ここから入れる
+
 ビルドやサーバー側プログラムなしで動く週間ToDo。HTML・CSS・JavaScript・画像だけの構成。ログイン・AI API・外部フォント・解析サービス・クラウド同期は使わない。タスクは端末のIndexedDBに保存する。
 
 ## 公開前の準備：今のタスクを引き継ぐ
