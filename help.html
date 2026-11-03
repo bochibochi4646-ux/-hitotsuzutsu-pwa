@@ -1,0 +1,58 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>説明書｜ひとつずつ。</title><link rel="stylesheet" href="./styles.css"></head><body><main class="readme-page"><a class="btn" href="./">← アプリに戻る</a><article class="readme"><h1>ひとつずつ。独立版PWA v1.3.1</h1>
+<p>ビルドやサーバー側プログラムなしで動く週間ToDo。HTML・CSS・JavaScript・画像だけの構成。ログイン・AI API・外部フォント・解析サービス・クラウド同期は使わない。タスクは端末のIndexedDBに保存する。</p>
+<h2>公開前の準備：今のタスクを引き継ぐ</h2>
+<ol>
+<li>旧アプリの「設定 → データ管理 → 管理ファイルを書き出す」でJSONを保存。</li>
+<li>独立版を新しいURLで公開した後、「管理ファイルを読み込む」でJSONを選ぶ。</li>
+<li>内容を確認して復元する。</li>
+</ol>
+<p>URLやブラウザが変わると保存領域も変わる。元のデータが自動で新しいURLへコピーされることはない。JSON管理ファイルは公開用ZIPや公開リポジトリに入れない。</p>
+<h2>Cloudflare Pagesで公開する</h2>
+<p>Cloudflareアカウントで管理する継続公開用の方法。単にZIPを「ファイル」アプリで開く方法ではPWAとしてインストールできない。</p>
+<ol>
+<li>Cloudflareのダッシュボードで Workers &amp; Pages を開く。</li>
+<li>Create application → Get started → Drag and drop your files を選ぶ。表記は画面によって異なる場合がある。</li>
+<li>好きなプロジェクト名を入力し、独立版の公開用ZIPをアップロードする。</li>
+<li>Deploy site（または Save and Deploy）を押す。</li>
+<li>発行された https://…pages.dev のURLを開く。</li>
+</ol>
+<p>ZIPの直下にindex.htmlがある構成なので、そのままアップロードできる。</p>
+<p>公式手順：<a href="https://developers.cloudflare.com/pages/get-started/direct-upload/">https://developers.cloudflare.com/pages/get-started/direct-upload/</a></p>
+<h2>GitHub Pagesで公開する</h2>
+<ol>
+<li>GitHubで公開（Public）リポジトリを作る。GitHub Freeでは公開リポジトリでPagesを利用できる。</li>
+<li>ZIPを展開して、中身をリポジトリの直下へアップロードする。index.htmlが直下にある状態にする。</li>
+<li>Settings → Pages → Source を Deploy from a branch にする。</li>
+<li>main と /(root) を選び Save。</li>
+<li>発行された https://…github.io/…/ のURLを開く。</li>
+</ol>
+<p>公式手順：<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site">https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site</a></p>
+<p>公開されるのはアプリのファイル。利用者が入力したToDoはそれぞれの端末内に保存する。</p>
+<h2>ホーム画面へ追加する</h2>
+<p>最初はオンラインでURLを開き、設定に「オフライン利用の準備ができたよ」と表示されることを確認する。</p>
+<ul>
+<li>iPad・iPhone：Safariで開く → 共有 → ホーム画面に追加 → Webアプリとして開くをオン → 追加。</li>
+<li>Android：Chromeで開く → メニュー → ホーム画面に追加／アプリをインストール。</li>
+<li>PC：Chrome・Edgeのアドレスバーやメニューのインストール項目。</li>
+</ul>
+<p>ホーム画面に追加したアイコンから起動する。初回の取得後は、キャッシュが残っていればオフラインでも利用できる。iOS・Androidの実機で、機内モードでの起動・保存を最終確認してね。OSやブラウザによるデータ・キャッシュ削除に備え、定期的にJSONを書き出しておく。</p>
+<h2>操作</h2>
+<ul>
+<li>タップで完了・未完了。長押しまたは「…」から編集・移動・削除・並び替え。</li>
+<li>追加画面で毎日・固定・追加の種類を選択。</li>
+<li>未完了の追加タスクは翌日に繰り越す。固定・毎日の完了は日ごとに独立。</li>
+<li>週間計画は日曜日はじまり。1日／7日表示、横スワイプで移動。</li>
+<li>設定から科目・カラー・テーマ・毎日／固定タスクを変更。</li>
+<li>ICSから曜日と予定名を固定タスクへ取り込める。科目の自動判定結果は登録前に修正できる。</li>
+<li>100％達成時に紙吹雪。端末で動きを減らす設定が有効なときは演出を省く。</li>
+</ul>
+<h2>更新とローカル検証</h2>
+<p>ファイルを編集した後はsw.jsのCACHE名も新しいものに変え、同じURLへ再配置する。保存済みのデータは端末内に維持する。</p>
+<p>PCにPython 3がある場合は、展開したフォルダで以下を実行する。</p>
+<pre><code class="language-sh">python3 -m http.server 8080
+</code></pre>
+<p>ブラウザで <a href="http://localhost:8080">http://localhost:8080</a> を開く。iPadからのインストールには公開先のHTTPS URLを使う。</p>
+<p>Node.jsがある環境では、依存パッケージの追加なしで次を実行できる。</p>
+<pre><code class="language-sh">node --test tests/*.test.js
+</code></pre>
+</article></main></body></html>
