@@ -8,5 +8,5 @@ export const firebaseConfig={
   messagingSenderId:'566508136001',
   appId:'1:566508136001:web:2f31fab5b4241c7e63c8c0'
 };
-// Keep disabled until current Auth/DB/Rules audit and the rollout gate are ready.
-export const verifiedFirebaseConfig=false;
+// Console config, existing Auth/DB and owner-published Rules verified on 2026-11-04.
+export const verifiedFirebaseConfig=true;

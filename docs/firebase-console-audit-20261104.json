@@ -46,12 +46,15 @@
   },
   "rulesChange": {
     "reason": "The freshly implemented schema uses users/{uid}/sync/meta and users/{uid}/generations/{generation}/..., which the old applied rules deny. Replace old-only grants with UID-scoped typed cells, immutable audit and generation rules; keep default deny. No stored documents are deleted.",
-    "status": "draft_in_console_waiting_for_owner_publish",
+    "status": "published_by_owner_console_version_observed",
     "newRulesFile": "firestore.rules",
     "draftSha256": "3bc8d4a8653bce042260832a096f5e3f248dd304ce036090d22b2c6f15b822ad",
     "consoleDraftMatchesSource": true,
     "emulatorTestsPassed": 15,
-    "logicTestsPassed": 41
+    "logicTestsPassed": 41,
+    "publishedVersionLabel": "今日 • 7:28 午前",
+    "liveSdkVerification": "passed_12_checks_after_owner_publication",
+    "connectionEnabled": true
   },
   "trialHttpsOrigin": null,
   "productionPagesChanged": false,
@@ -84,5 +87,12 @@
         "result": "denied"
       }
     ]
+  },
+  "realSdkResultsFile": "docs/live-sdk-results-20261104.json",
+  "trialHosting": {
+    "provider": "Cloudflare Pages static Direct Upload",
+    "status": "independent_trial_build_ready_waiting_for_owner_Cloudflare_login",
+    "publicUrl": null,
+    "paidServicesEnabled": false
   }
 }

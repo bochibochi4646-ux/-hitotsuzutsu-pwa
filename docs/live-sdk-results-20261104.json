@@ -1,0 +1,25 @@
+{
+  "date_jst": "2026-11-04",
+  "kind": "real-firebase-client-sdk",
+  "projectId": "todo-c3935",
+  "status": "passed",
+  "passed": [
+    "email-password registration creates distinct A/B UIDs",
+    "same account signs in through a second SDK instance",
+    "owner authenticated read/write through current Rules",
+    "other UID and unauthenticated reads/writes denied",
+    "owner access to unspecified paths denied",
+    "invalid typed cell rejected by live Rules",
+    "different-field concurrent SDK edits preserved",
+    "same-field concurrent edits converge and retain immutable audit",
+    "B settings remain isolated from A",
+    "stale undelete does not resurrect a deleted task",
+    "second same-account SDK listener receives server update",
+    "logout denies reads and relogin restores the same UID"
+  ],
+  "fixtureAccountsCreated": 2,
+  "fixturePolicy": "Only newly created test UIDs were written; retained for owner review. Passwords and ID tokens were never saved or logged.",
+  "physicalDevicesTested": false,
+  "localOfflinePersistenceTested": false,
+  "scope": "Real production Firebase endpoint through client SDKs in Node. Separate from emulator, browser, or physical-device verification."
+}

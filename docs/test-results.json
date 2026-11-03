@@ -15,7 +15,11 @@
     "failed": 0,
     "state": "unpublished_rules_simulation_only"
   },
-  "real_firebase_sdk": "not_run_waiting_for_rules_publish",
+  "real_firebase_sdk": {
+    "passed": 12,
+    "failed": 0,
+    "scope": "real Firebase client SDK in Node; 2 test accounts; not physical devices"
+  },
   "desktop_browser": "local_HTTP_original_UI_add_complete_progress_reload_settings_checked",
   "ipad_safari": "not_run",
   "android_chrome": "not_run",
@@ -24,9 +28,9 @@
   "github_branch_creation": "succeeded_after_permission_update",
   "github_push": "cli_authentication_unavailable",
   "pull_request": "https://github.com/bochibochi4646-ux/-hitotsuzutsu-pwa/pull/1",
-  "production_changes": "none",
+  "production_changes": "GitHub Pages/main unchanged; owner published Firebase Rules; only isolated fixture data/accounts created",
   "github_save": "succeeded_via_connector_api_tree_verified",
   "implementation_commit": "a708723d9a59f9e6fff1c07cf2a6788ef1dec6e9",
   "firebase_console": "verified_project_config_auth_domains_spark_db_and_original_rules",
-  "firebase_rules_status": "draft_waiting_for_owner_publish"
+  "firebase_rules_status": "owner_published_version_observed_and_live_authorization_verified"
 }

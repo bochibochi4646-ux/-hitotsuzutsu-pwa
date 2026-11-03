@@ -8,7 +8,7 @@
 - 開始時にGitHub APIと実際のcloneで確認したmain：`dbc3a90937c005a363305cdca0fea0e22b611319`
 - 新しいローカルブランチ：`work/firebase-sync-v2-20261104`
 - `feat/firebase-sync` や以前のZIP・パッチ・bundleは取得も流用もしていない。
-- main、GitHub Pagesの公開元・設定、実Firebase、既存端末の実データは変更していない。
+- main、GitHub Pagesの公開元・設定、既存端末の実データは変更していない。新Rulesは所有者が公開済み。実Firebaseの試験は新規の2試験UIDのデータだけを使用した。
 - 再開後のGitHub APIでのブランチ作成：成功。初回の403は権限変更後に解消した。
 - CLIのGit pushは引き続き認証情報不足。GitHub連携APIで全ソースを保存した。ローカルとリモートのtree SHA一致を確認。**GitHub保存済み・draft PR作成済み。**
 - PR：https://github.com/bochibochi4646-ux/-hitotsuzutsu-pwa/pull/1
@@ -17,12 +17,12 @@
 
 ## 本人操作が必要なもの
 
-1. Googleログインは本人が完了。Firebase Consoleから実設定・認証・承認済みドメイン・Spark・DB・現行Rulesを確認済み。新Rulesを未公開の下書きに入力し、Playground4ケースを確認済み。現在はRulesの「公開」を所有者へ引き継ぐ段階。新規プロジェクト・Webアプリ・DBは作成していない。
+1. Googleログインは本人が完了。Firebase Consoleから実設定・認証・承認済みドメイン・Spark・DB・現行Rulesを確認済み。新Rulesを未公開の下書きに入力し、Playground4ケースを確認済み。所有者がRulesを公開済み（Console表示「今日 • 7:28 午前」）。その後、実FirebaseへのクライアントSDK試験12件が成功。現在は別ホスト名のHTTPS試用先を作るため、Cloudflareログインを所有者へ引き継ぐ段階。新規プロジェクト・Webアプリ・DBは作成していない。
 2. GitHubの権限は再開後に書き込み成功を確認済み。GitHubに関する追加の本人操作は現時点では不要。CLI認証を作ったり、秘密トークンを入力する必要もない。
 3. Firebase Consoleでプロジェクト番号、Spark、登録WebアプリのappId、Web用config、メール/パスワード認証、承認済みドメイン、DB ID/edition/region、現行Rulesを照合済み。詳細は `docs/firebase-console-audit-20261104.json`。
 4. 現行Rulesを `docs/firestore-rules-before-20261104.rules` に退避済み。SHA256は `3ccab844c4cd1bc997d22987fd5c3aa501e1d3d9854afa93d70cfc673f8956d8`。新Rulesは旧パスではなく新しい世代・セル・履歴構造を許可するために必要。理由とテスト結果を監査JSONに記録済み。旧Rulesは退避資料としてだけ保持し、今回の同期コードへ流用していない。
 5. 旧Rulesは `users/{uid}/entities/{id}` と `users/{uid}/meta/sync` だけを許可し、新実装のパスを拒否するため、今回は新Rulesへ切り替える。旧実装のパスは新Rulesでは許可しない。ConsoleでDBルートが空、Authユーザーが0件であることを試験前に確認。データは削除していない。旧ルールが必要になった場合は退避ファイルから戻せる。
-6. `firebase-config.js` にはConsoleで取得した実値を入力済み。Rules適用が未完了なので、接続の有効化フラグはfalseのまま。所有者がRulesを公開したことを確認後、trueにしてビルド・実Firebase SDK試験・独立HTTPS試用先への配置を進める。仮APIキーは入れていない。
+6. `firebase-config.js` にはConsoleで取得した実値を入力済み。所有者によるRules公開を確認後、接続フラグをtrueにしてビルド済み。実Firebase SDK試験12件成功。独立HTTPS試用先への配置を進める。仮APIキーは入れていない。
 
 ユーザー提示の前回情報：projectId `todo-c3935`、番号 `566508136001`、Web app `hitotsuzutsu-pwa`、appId `1:566508136001:web:2f31fab5b4241c7e63c8c0`、authDomain `todo-c3935.firebaseapp.com`、DB `(default)` / Standard / `asia-northeast1`。これらは**今回Consoleでも一致を確認した情報**。
 
@@ -92,11 +92,11 @@ node scripts/recover.mjs recovery.json --uid 対象UID --generation 対象世代
 | Firestoreエミュレーター | Auth分を含め15件成功。認可・形式拒否、SDK transaction、競合、履歴、冪等性、復元後の旧世代拒否、購読からのoutbox送信を検証 |
 | Authエミュレーター | 登録、別UID、ログアウト、再ログイン、再設定メールのSDK呼び出しを検証。実メール受信は未確認 |
 | Rules Playground | 新Rules下書きで4ケース成功：本人許可・未認証拒否・他UID拒否・規定外パス拒否。シミュレーションのみ |
-| 実Firebaseへの認証済みSDK通信 | 未実施。実設定と現行Rulesは確認済み。新Rules公開待ち |
+| 実Firebaseへの認証済みSDK通信 | 実際のクライアントSDKで12件成功。2試験アカウントの登録・同一UID再ログイン・本人許可・他UID/未認証拒否・不正形式/規定外パス拒否・項目別同時編集・同一項目の収束/履歴・Bの設定分離・削除優先・同一アカウントの別SDK購読・ログアウト/再ログインを確認。NodeでのSDK試験で、実機試験ではない |
 | 開発用Chromeでの画面操作 | タスク追加・完了・進捗・再読込・設定画面を確認。HTTPの内部QA先で、Service Workerは未確認 |
 | iPad Safari / Android Chrome | 実機未実施 |
 | ホーム画面PWA | 実機未実施 |
-| 異なるホスト名のHTTPS試用環境 | 未配置。内部HTTPプレビューを代替扱いしない |
+| 異なるホスト名のHTTPS試用環境 | Cloudflare Pages Direct Upload用ビルドを準備済み。所有者のCloudflareログイン待ちで未配置。内部HTTPプレビューを代替扱いしない |
 | GitHub保存 / PR | 連携APIで保存成功 / draft PR #1作成済み。CLI pushは認証情報不足 |
 
 エミュレーターテストのプロジェクトは `demo-hitotsuzutsu` のみ。本番projectIdでテストを走らせない。
@@ -113,7 +113,7 @@ npm run test:rules
 
 ## HTTPS試用環境と実機試験の再開
 
-ChatGPTホスティングには配置していない。GitHub Pagesの設定変更もしていない。`dist/` または試用用ZIPを、本人のCloudflare Pages等の独立したHTTPSホストへ配置する。Cloudflare Pages Direct UploadはZIP/フォルダに対応している。別パスの同一 `bochibochi4646-ux.github.io` を保存領域分離とみなさない。実際に返された試用ホスト名を記録し、必要ならFirebase承認済みドメインへ追加する。推測のURLは配布しない。
+ChatGPTホスティングには配置していない。GitHub Pagesの設定変更もしていない。Cloudflareのログイン画面を開いている。試用先は新規の独立Pagesプロジェクトに静的ファイルだけをDirect Uploadする予定。ログインまたは無料アカウント登録は本人操作が必要。`dist/` または試用用ZIPを、本人のCloudflare Pages等の独立したHTTPSホストへ配置する。Cloudflare Pages Direct UploadはZIP/フォルダに対応している。別パスの同一 `bochibochi4646-ux.github.io` を保存領域分離とみなさない。実際に返された試用ホスト名を記録し、必要ならFirebase承認済みドメインへ追加する。推測のURLは配布しない。
 
 試用URLと本番は別originであることを確認。公開中の端末から移行する場合は、本人が本番の設定から管理ファイルを書き出して試用環境へ読み込み、元のDBへは接触しない。
 
@@ -146,3 +146,9 @@ Firebase公式情報を2026-11-04に確認：Standard無料枠は保存1GiB、re
 - https://firebase.google.com/docs/firestore/quotas
 - https://firebase.google.com/docs/rules/unit-tests
 - https://developers.cloudflare.com/pages/get-started/direct-upload/
+
+## 実Firebase試験の再実行について
+
+`node scripts/live-firebase-check.mjs --allow-live-test-data` は、指定済みの既存プロジェクトで新しい試験アカウント2件とそのUID配下のフィールド・履歴を作る。通常の `npm test` やビルドでは実行しない。admin認証情報は使わない。パスワードはプロセス内で生成し、そのプロセスのメモリーだけで使用する。JSON・ログ・Firestoreへ保存しない。再実行のたびに試験データは増えるので、必要な場合だけ実行する。
+
+公開可能な結果は `docs/live-sdk-results-20261104.json`。試験UID等の詳細はGit対象外の `local-evidence/live-sdk-result.json` にある。試験アカウント・データは自動削除していない。オーナーがFirebase Consoleで `hitotsuzutsu-test-` のメール接頭辞を識別して必要時に整理できる。一般利用者のアカウントや端末データには書き込んでいない。

@@ -1,6 +1,6 @@
 # 開発状態について
 
-このブランチはFirebase同期の開発版。現在の公開mainは変更していない。Firebase Consoleの実設定と現行Rulesは確認済み。`firebase-config.js` には実値を入力したが、新Rulesの公開待ちなので接続フラグをfalseにしている。実Firebase・実機・独立HTTPS試用環境・GitHub push/PRは未完了。詳細と再開手順は [HANDOFF.md](./HANDOFF.md) を参照。
+このブランチはFirebase同期の開発版。現在の公開mainは変更していない。Firebase Consoleの実設定と現行Rulesは確認済み。`firebase-config.js` に実値を入力し、所有者によるRules公開後に接続を有効にした。実FirebaseへのSDK試験12件は成功。実機試験と独立HTTPS試用環境は未完了。GitHub保存とdraft PR #1は作成済み。詳細と再開手順は [HANDOFF.md](./HANDOFF.md) を参照。
 
 開発・確認：`npm ci` → `npm test` → `npm run build`。Java 21以上で `npm run test:rules`。`dist/` が独立PWAの配布物。ルートにもオフライン用SDKバンドルを同梱しており、GitHub Pagesの静的構成を維持できる。`npm run build` はアプリの配布物とService Workerのキャッシュ識別子を更新する。
 
