@@ -90,9 +90,16 @@
   },
   "realSdkResultsFile": "docs/live-sdk-results-20261104.json",
   "trialHosting": {
-    "provider": "Cloudflare Pages static Direct Upload",
-    "status": "independent_trial_build_ready_waiting_for_owner_Cloudflare_login",
+    "provider": "Vercel proposed as replacement",
+    "status": "waiting_for_Vercel_plugin_addition_and_account_connection",
     "publicUrl": null,
-    "paidServicesEnabled": false
+    "paidServicesEnabled": false,
+    "previousProvider": {
+      "provider": "Cloudflare Pages",
+      "observedFailure": "API Request Failed: post https://dash.cloudflare.com/api/v4/login (403)",
+      "cause": "unknown; generic login API refusal; no bot-detection conclusion",
+      "furtherAuthAttempts": "stopped"
+    },
+    "intendedPlan": "Hobby free personal use; verify actual account plan before deployment"
   }
 }

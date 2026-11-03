@@ -17,7 +17,7 @@
 
 ## 本人操作が必要なもの
 
-1. Googleログインは本人が完了。Firebase Consoleから実設定・認証・承認済みドメイン・Spark・DB・現行Rulesを確認済み。新Rulesを未公開の下書きに入力し、Playground4ケースを確認済み。所有者がRulesを公開済み（Console表示「今日 • 7:28 午前」）。その後、実FirebaseへのクライアントSDK試験12件が成功。現在は別ホスト名のHTTPS試用先を作るため、Cloudflareログインを所有者へ引き継ぐ段階。新規プロジェクト・Webアプリ・DBは作成していない。
+1. Googleログインは本人が完了。Firebase Consoleから実設定・認証・承認済みドメイン・Spark・DB・現行Rulesを確認済み。新Rulesを未公開の下書きに入力し、Playground4ケースを確認済み。所有者がRulesを公開済み（Console表示「今日 • 7:28 午前」）。その後、実FirebaseへのクライアントSDK試験12件が成功。CloudflareログインAPIが403で失敗したため、このブラウザでのCloudflare認証は停止。代替のVercel連携を調べて追加を案内済み。現在は所有者のVercel追加・アカウント連携待ち。新規プロジェクト・Webアプリ・DBは作成していない。
 2. GitHubの権限は再開後に書き込み成功を確認済み。GitHubに関する追加の本人操作は現時点では不要。CLI認証を作ったり、秘密トークンを入力する必要もない。
 3. Firebase Consoleでプロジェクト番号、Spark、登録WebアプリのappId、Web用config、メール/パスワード認証、承認済みドメイン、DB ID/edition/region、現行Rulesを照合済み。詳細は `docs/firebase-console-audit-20261104.json`。
 4. 現行Rulesを `docs/firestore-rules-before-20261104.rules` に退避済み。SHA256は `3ccab844c4cd1bc997d22987fd5c3aa501e1d3d9854afa93d70cfc673f8956d8`。新Rulesは旧パスではなく新しい世代・セル・履歴構造を許可するために必要。理由とテスト結果を監査JSONに記録済み。旧Rulesは退避資料としてだけ保持し、今回の同期コードへ流用していない。
@@ -96,7 +96,7 @@ node scripts/recover.mjs recovery.json --uid 対象UID --generation 対象世代
 | 開発用Chromeでの画面操作 | タスク追加・完了・進捗・再読込・設定画面を確認。HTTPの内部QA先で、Service Workerは未確認 |
 | iPad Safari / Android Chrome | 実機未実施 |
 | ホーム画面PWA | 実機未実施 |
-| 異なるホスト名のHTTPS試用環境 | Cloudflare Pages Direct Upload用ビルドを準備済み。所有者のCloudflareログイン待ちで未配置。内部HTTPプレビューを代替扱いしない |
+| 異なるホスト名のHTTPS試用環境 | 静的ビルド準備済み。CloudflareのログインAPIが403で失敗。代替Vercelの追加・アカウント連携待ちで未配置。内部HTTPプレビューを代替扱いしない |
 | GitHub保存 / PR | 連携APIで保存成功 / draft PR #1作成済み。CLI pushは認証情報不足 |
 
 エミュレーターテストのプロジェクトは `demo-hitotsuzutsu` のみ。本番projectIdでテストを走らせない。
@@ -113,7 +113,7 @@ npm run test:rules
 
 ## HTTPS試用環境と実機試験の再開
 
-ChatGPTホスティングには配置していない。GitHub Pagesの設定変更もしていない。Cloudflareのログイン画面を開いている。試用先は新規の独立Pagesプロジェクトに静的ファイルだけをDirect Uploadする予定。ログインまたは無料アカウント登録は本人操作が必要。`dist/` または試用用ZIPを、本人のCloudflare Pages等の独立したHTTPSホストへ配置する。Cloudflare Pages Direct UploadはZIP/フォルダに対応している。別パスの同一 `bochibochi4646-ux.github.io` を保存領域分離とみなさない。実際に返された試用ホスト名を記録し、必要ならFirebase承認済みドメインへ追加する。推測のURLは配布しない。
+ChatGPTホスティングには配置していない。GitHub Pagesの設定変更もしていない。Cloudflareのログイン画面で `API Request Failed: post https://dash.cloudflare.com/api/v4/login (403)` を観測。原因を断定せず、追加の認証試行は停止。代替としてVercelの連携機能を案内したが、追加・接続の完了は未確認。接続後に対応するデプロイ方法と実際のアカウントプランを確認し、個人用Hobby無料枠で静的ビルドを別ホスト名へ配置する。`dist/` または試用用ZIPを、本人のCloudflare Pages等の独立したHTTPSホストへ配置する。Cloudflare Pages Direct UploadはZIP/フォルダに対応している。別パスの同一 `bochibochi4646-ux.github.io` を保存領域分離とみなさない。実際に返された試用ホスト名を記録し、必要ならFirebase承認済みドメインへ追加する。推測のURLは配布しない。
 
 試用URLと本番は別originであることを確認。公開中の端末から移行する場合は、本人が本番の設定から管理ファイルを書き出して試用環境へ読み込み、元のDBへは接触しない。
 
@@ -152,3 +152,7 @@ Firebase公式情報を2026-11-04に確認：Standard無料枠は保存1GiB、re
 `node scripts/live-firebase-check.mjs --allow-live-test-data` は、指定済みの既存プロジェクトで新しい試験アカウント2件とそのUID配下のフィールド・履歴を作る。通常の `npm test` やビルドでは実行しない。admin認証情報は使わない。パスワードはプロセス内で生成し、そのプロセスのメモリーだけで使用する。JSON・ログ・Firestoreへ保存しない。再実行のたびに試験データは増えるので、必要な場合だけ実行する。
 
 公開可能な結果は `docs/live-sdk-results-20261104.json`。試験UID等の詳細はGit対象外の `local-evidence/live-sdk-result.json` にある。試験アカウント・データは自動削除していない。オーナーがFirebase Consoleで `hitotsuzutsu-test-` のメール接頭辞を識別して必要時に整理できる。一般利用者のアカウントや端末データには書き込んでいない。
+
+## 試用ホストの認証エラーで再開するとき
+
+CloudflareのログインAPI 403はPWA/Firebase通信の失敗ではない。実Firebase試験12件の成功とGitHub保存は維持されている。Vercelは発見済みだが追加・連携は未確認なので、利用可能なツールと接続状態を確認してから使う。実行アプリに開発用連携への依存を追加しない。Vercelが使える場合は既存の開発ブランチの `dist/` だけを配布し、本番GitHub Pagesやmainは変更しない。無料Hobbyプランは個人・非商用向け。公式確認先：https://vercel.com/docs/plans/hobby
