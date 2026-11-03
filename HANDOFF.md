@@ -156,3 +156,14 @@ Firebase公式情報を2026-11-04に確認：Standard無料枠は保存1GiB、re
 ## 試用ホストの認証エラーで再開するとき
 
 CloudflareのログインAPI 403はPWA/Firebase通信の失敗ではない。実Firebase試験12件の成功とGitHub保存は維持されている。Vercelは発見済みだが追加・連携は未確認なので、利用可能なツールと接続状態を確認してから使う。実行アプリに開発用連携への依存を追加しない。Vercelが使える場合は既存の開発ブランチの `dist/` だけを配布し、本番GitHub Pagesやmainは変更しない。無料Hobbyプランは個人・非商用向け。公式確認先：https://vercel.com/docs/plans/hobby
+
+## Vercel Dropの仮配置まで完了
+
+準備済みの静的ビルドZIPをVercelの新規作成画面から読み込んだところ、期限付きの一時配置が作成された。
+
+- 仮URL：https://prompt-kazoo-sdjsyuk.tmp.now/
+- ブラウザでアプリのHTTPS起動を確認。設定に「オフライン利用の準備ができたよ」と表示された。実際の機内モード再起動や端末試験はまだ。
+- Vercelは「Claim your project before it expires」と表示。**所有者への保存は未完了で、永続URLとして案内しない。**
+- Claim Projectから既存アカウント用のLog Inへ進め、本人へ画面を引き継ぐ。所有権取得コードを含むURLは、この資料・GitHub・チャットのリンクへ記録しない。
+- 所有者のログイン・Claim後に管理画面、Hobbyプラン、最終URLを確認する。期限切れになった場合はこの仮URLを成功扱いせず、所有者ログイン後に既存アップロード/プロジェクトの状態を確認してから再配置の要否を決める。
+- このWorkにはVercelの連携ツールがまだないが、ブラウザからの静的配置は利用できた。main・GitHub Pagesは変更していない。

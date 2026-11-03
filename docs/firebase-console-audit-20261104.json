@@ -56,7 +56,7 @@
     "liveSdkVerification": "passed_12_checks_after_owner_publication",
     "connectionEnabled": true
   },
-  "trialHttpsOrigin": null,
+  "trialHttpsOrigin": "https://prompt-kazoo-sdjsyuk.tmp.now",
   "productionPagesChanged": false,
   "rulesPlayground": {
     "type": "simulation_only_not_real_authenticated_SDK",
@@ -90,9 +90,9 @@
   },
   "realSdkResultsFile": "docs/live-sdk-results-20261104.json",
   "trialHosting": {
-    "provider": "Vercel proposed as replacement",
-    "status": "waiting_for_Vercel_plugin_addition_and_account_connection",
-    "publicUrl": null,
+    "provider": "Vercel Drop",
+    "status": "temporary_deployment_live_waiting_for_owner_claim",
+    "publicUrl": "https://prompt-kazoo-sdjsyuk.tmp.now/",
     "paidServicesEnabled": false,
     "previousProvider": {
       "provider": "Cloudflare Pages",
@@ -100,6 +100,12 @@
       "cause": "unknown; generic login API refusal; no bot-detection conclusion",
       "furtherAuthAttempts": "stopped"
     },
-    "intendedPlan": "Hobby free personal use; verify actual account plan before deployment"
+    "intendedPlan": "Hobby free personal use; verify actual account plan before deployment",
+    "permanentOwnershipVerified": false,
+    "ownerPlanVerified": false,
+    "browserConnection": "Vercel plugin still not available in this Work; browser workflow used",
+    "anonymousDeployment": "requires owner login and Claim Project before expiry",
+    "desktopHttpsBootVerified": true,
+    "serviceWorkerReadyMessageObserved": true
   }
 }

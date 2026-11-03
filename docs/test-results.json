@@ -24,7 +24,14 @@
   "ipad_safari": "not_run",
   "android_chrome": "not_run",
   "installed_pwa": "not_run",
-  "separate_https_trial": "not_deployed_Cloudflare_login_API_403_waiting_for_Vercel_connection",
+  "separate_https_trial": {
+    "url": "https://prompt-kazoo-sdjsyuk.tmp.now/",
+    "status": "temporary_live_waiting_for_owner_claim",
+    "permanentOwnershipVerified": false,
+    "desktopHttpsBootVerified": true,
+    "serviceWorkerReadyMessageObserved": true,
+    "realOfflineRestartVerified": false
+  },
   "github_branch_creation": "succeeded_after_permission_update",
   "github_push": "cli_authentication_unavailable",
   "pull_request": "https://github.com/bochibochi4646-ux/-hitotsuzutsu-pwa/pull/1",
