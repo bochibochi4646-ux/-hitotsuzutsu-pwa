@@ -21,8 +21,8 @@
     "scope": "real Firebase client SDK in Node; 2 test accounts; not physical devices"
   },
   "desktop_browser": "actual Firebase on owned HTTPS trial: task CRUD/move, completion/progress, two-form field merge, dark/reload, backup/restore generations, recovery, cross-tab logout checked; see browser-ui-results-20261104.json",
-  "ipad_safari": "not_run",
-  "android_chrome": "not_run",
+  "ipad_safari": "owner_reported_pass: phase 1 online same-account realtime sync, task addition/completion/progress; not agent-observed",
+  "android_chrome": "owner_reported_pass: phase 1 online same-account realtime sync, task addition/completion/progress; not agent-observed",
   "installed_pwa": "not_run",
   "separate_https_trial": {
     "url": "https://hitotsuzutsu-trial.vercel.app/",
@@ -43,5 +43,12 @@
   "github_save": "succeeded_via_connector_api_tree_verified",
   "implementation_commit": "a708723d9a59f9e6fff1c07cf2a6788ef1dec6e9",
   "firebase_console": "verified_project_config_auth_domains_spark_db_and_original_rules",
-  "firebase_rules_status": "owner_published_version_observed_and_live_authorization_verified"
+  "firebase_rules_status": "owner_published_version_observed_and_live_authorization_verified",
+  "physical_device_report": {
+    "date_jst": "2026-11-04",
+    "source": "owner response to requested phase 1 steps",
+    "scope": "iPad Safari and Android Chrome online reciprocal sync",
+    "reported_result": "全て上手くいったよ。リアルタイムで同期されてる",
+    "installed_pwa_and_offline": "not_yet_verified"
+  }
 }
