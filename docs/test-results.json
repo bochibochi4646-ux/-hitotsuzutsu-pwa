@@ -66,5 +66,12 @@
       "evidence": "owner response to explicit deletion test steps; not agent-observed",
       "runtime_surface": "trial app, exact browser versus home screen mode not separately specified"
     }
+  },
+  "additional_manual_testing": {
+    "state": "deferred_by_owner",
+    "date_jst": "2026-11-04",
+    "reason": "owner does not need exhaustive account switching and rare-path device tests",
+    "unverified_stays_unverified": true,
+    "production_release_authorized": false
   }
 }
