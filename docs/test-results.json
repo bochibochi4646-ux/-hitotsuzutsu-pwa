@@ -32,8 +32,8 @@
     "url": "https://hitotsuzutsu-trial.vercel.app/",
     "status": "owned_vercel_project_ready",
     "permanentOwnershipVerified": true,
-    "deployment_id": "dpl_4gmad94eASu5mVukj7UhgDKYANBQ",
-    "source_commit": "87d7474712cbf4e94d966061f99016c92c065bd9",
+    "deployment_id": "dpl_BCau6So2ps6yAQifinsz9XuboELR",
+    "source_commit": "3488cd1c476e1332531be37c29f10f2b973f1c52",
     "desktopHttpsBootVerified": true,
     "serviceWorkerReadyMessageObserved": true,
     "realOfflineRestartVerified": true,
@@ -84,5 +84,27 @@
     "fix": "refresh account panel status text on status events",
     "phase": "trial_use_owner_will_report_issues",
     "production_authorized": false
+  },
+  "home_week_view": {
+    "date_jst": "2026-11-04",
+    "source_commit": "3488cd1c476e1332531be37c29f10f2b973f1c52",
+    "logic_tests_passed": 41,
+    "build_and_syntax": "passed",
+    "local_browser_widths_px": [
+      390,
+      820,
+      1366
+    ],
+    "verified": [
+      "home today only and daily progress",
+      "weekly seven days",
+      "today scroll focus on tab entry",
+      "previous/next week and today return",
+      "add task without scrolling back to Sunday"
+    ],
+    "deployed_https_smoke": "passed: fresh deployment and stable trial home; fresh deployment weekly seven days",
+    "new_native_device_test": "not_performed",
+    "firebase_rules_engine_changed": false,
+    "production_changed": false
   }
 }
