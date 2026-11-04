@@ -17,7 +17,7 @@
 
 ## 本人操作が必要なもの
 
-1. Googleログインは本人が完了。Firebase Consoleから実設定・認証・承認済みドメイン・Spark・DB・現行Rulesを確認済み。新Rulesを未公開の下書きに入力し、Playground4ケースを確認済み。所有者がRulesを公開済み（Console表示「今日 • 7:28 午前」）。その後、実FirebaseへのクライアントSDK試験12件が成功。CloudflareログインAPIが403で失敗したため、このブラウザでのCloudflare認証は停止。代替のVercel連携を調べて追加を案内済み。現在は所有者のVercel追加・アカウント連携待ち。新規プロジェクト・Webアプリ・DBは作成していない。
+1. Googleログインは本人が完了。Firebase Consoleから実設定・認証・承認済みドメイン・Spark・DB・現行Rulesを確認済み。新Rulesを未公開の下書きに入力し、Playground4ケースを確認済み。所有者がRulesを公開済み（Console表示「今日 • 7:28 午前」）。その後、実FirebaseへのクライアントSDK試験12件が成功。CloudflareログインAPIが403で失敗したため、このブラウザでのCloudflare認証は停止。代替のVercel連携を調べて追加を案内済み。Vercel連携と対象チーム承認は完了し、試用専用のVercelプロジェクトへ配置済み。Firebaseの新規プロジェクト・Webアプリ・DBは作成していない。
 2. GitHubの権限は再開後に書き込み成功を確認済み。GitHubに関する追加の本人操作は現時点では不要。CLI認証を作ったり、秘密トークンを入力する必要もない。
 3. Firebase Consoleでプロジェクト番号、Spark、登録WebアプリのappId、Web用config、メール/パスワード認証、承認済みドメイン、DB ID/edition/region、現行Rulesを照合済み。詳細は `docs/firebase-console-audit-20261104.json`。
 4. 現行Rulesを `docs/firestore-rules-before-20261104.rules` に退避済み。SHA256は `3ccab844c4cd1bc997d22987fd5c3aa501e1d3d9854afa93d70cfc673f8956d8`。新Rulesは旧パスではなく新しい世代・セル・履歴構造を許可するために必要。理由とテスト結果を監査JSONに記録済み。旧Rulesは退避資料としてだけ保持し、今回の同期コードへ流用していない。
@@ -96,7 +96,7 @@ node scripts/recover.mjs recovery.json --uid 対象UID --generation 対象世代
 | 開発用Chromeでの画面操作 | タスク追加・完了・進捗・再読込・設定画面を確認。HTTPの内部QA先で、Service Workerは未確認 |
 | iPad Safari / Android Chrome | 実機未実施 |
 | ホーム画面PWA | 実機未実施 |
-| 異なるホスト名のHTTPS試用環境 | 静的ビルド準備済み。CloudflareのログインAPIが403で失敗。代替Vercelの追加・アカウント連携待ちで未配置。内部HTTPプレビューを代替扱いしない |
+| 異なるホスト名のHTTPS試用環境 | https://hitotsuzutsu-trial.vercel.app/ へ配置成功。所有者チーム配下・READY。ブラウザ起動とオフライン準備表示を確認。認証後の画面操作・実オフライン再起動は未確認 |
 | GitHub保存 / PR | 連携APIで保存成功 / draft PR #1作成済み。CLI pushは認証情報不足 |
 
 エミュレーターテストのプロジェクトは `demo-hitotsuzutsu` のみ。本番projectIdでテストを走らせない。
@@ -177,3 +177,20 @@ Vercelの連携ツールが利用可能になり、認証済みユーザーの�
 APIが返した復旧方法は `authorize_team_access` による既存接続の対象チーム承認。本人へ10分有効・単回使用の承認リンクを案内し、承認後に同じteamIdでプロジェクト一覧を再取得する。再接続やトークンのチャット貼り付けは不要。リンク自体はこの資料やGitHubへ保存しない。
 
 次の手順：対象チームのアクセス承認 → チームプランと既存プロジェクト/仮配置の所有状態を確認 → 既存配置を再利用できるか判断 → 永続した別ホスト名のHTTPSで認証・同期・PWA検証 → 実機試験を本人へ引き継ぐ。mainと既存GitHub Pagesには変更しない。
+
+## 所有者チームへのHTTPS試用配置（2026-11-04）
+
+本人が対象チームへのアクセスを承認し、同じ接続でチーム取得・プロジェクト一覧が成功した。既存プロジェクトは0件だったため、試用専用のVercelプロジェクト `hitotsuzutsu-trial` を作成。期限付きDropのClaimを完了したという意味ではなく、所有者チームに新しく静的ビルドを保存した。古いtmp.nowのURLは以後使用しない。
+
+- 試用URL：https://hitotsuzutsu-trial.vercel.app/
+- Vercelチーム：nnn-5bf2 / team_cZnDie5G1W77xjQcLHA2SzMj
+- 試用プロジェクト：prj_fZssfCY3TNAlCN8q0MlLFWswy0Y4
+- 配置ID：dpl_CRY2FKbKYGVsm66YvR8o6vEjKRrC、状態READY、ドメインverified=true。
+- 配置元：開発ブランチの5f9364401236a73b80300985cacca7636db91f25。ビルド後にソース差分なし。distの静的ファイル23件のみアップロード。リポジトリ・履歴・試験利用者情報はアップロードしていない。
+- API上のtargetはproductionだが、これは**独立した試用専用Vercelプロジェクト**内の固定URL用スロット。本番GitHub Pagesへのリリース・main変更ではない。
+- GitHubリポジトリの自動デプロイ接続は作っていない。Functions/Storage/Analytics/DB等もVercelへ追加していない。アプリは独立した静的PWAと既存Firebaseで動く。
+- 所有者の認証済みアカウントはhobby/activeを確認済み。支払い・プラン・超過課金設定は変更していない。
+- 試用URLをChromeで開き、アプリ起動、未ログイン表示、設定の認証ボタン、「オフライン利用の準備ができたよ」を確認。実際に通信を切った再起動・ログイン後のUI・Safari/Android/ホーム画面PWAの試験は未実施。
+- Firebase承認済みドメインは今回追加していない。現在はメール/パスワード方式と既定の再設定メールを利用。新ホストでの実ブラウザ認証結果を確認し、ドメイン拒否など具体的な必要性があれば既存一覧を確認して追加する。OAuth方式は追加していない。
+
+次は試用画面の「設定 → ログイン・新規登録」で本人に試験用アカウントを作成してもらう。既存の普段使いデータは取り込まず、初回は「空のクラウドで始める」。パスワードは本人だけが画面へ入力し、チャット・JSON・ログへ記録しない。その後チャッピーが認証後の画面操作と同一アカウントの別タブ購読を検証する。別タブは実機2端末の代用にはしない。実機手順は上記のチェックリストで本人の結果を待つ。

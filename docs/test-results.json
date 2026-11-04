@@ -25,12 +25,16 @@
   "android_chrome": "not_run",
   "installed_pwa": "not_run",
   "separate_https_trial": {
-    "url": "https://prompt-kazoo-sdjsyuk.tmp.now/",
-    "status": "temporary_live_waiting_for_owner_claim",
-    "permanentOwnershipVerified": false,
+    "url": "https://hitotsuzutsu-trial.vercel.app/",
+    "status": "owned_vercel_project_ready",
+    "permanentOwnershipVerified": true,
+    "deployment_id": "dpl_CRY2FKbKYGVsm66YvR8o6vEjKRrC",
+    "source_commit": "5f9364401236a73b80300985cacca7636db91f25",
     "desktopHttpsBootVerified": true,
     "serviceWorkerReadyMessageObserved": true,
-    "realOfflineRestartVerified": false
+    "realOfflineRestartVerified": false,
+    "authenticatedBrowserFlow": "waiting_for_test_account_signup",
+    "authorizedDomainAdded": false
   },
   "github_branch_creation": "succeeded_after_permission_update",
   "github_push": "cli_authentication_unavailable",
