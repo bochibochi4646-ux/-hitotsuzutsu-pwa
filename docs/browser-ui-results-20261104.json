@@ -20,7 +20,7 @@
     "cross_tab_logout_clears_unsaved_form_and_account_screen": "passed"
   },
   "found_issue": {
-    "logged_out_status_showed_initial_migration": "fixed in sync/engine.js; awaiting trial deployment verification"
+    "logged_out_status_showed_initial_migration": "fixed and deployed READY; Node signed-out lifecycle check passed; next authenticated browser logout verification pending"
   },
   "not_verified": [
     "two different accounts in browser UI",
