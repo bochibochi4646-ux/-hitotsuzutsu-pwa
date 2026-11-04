@@ -23,7 +23,11 @@
   "desktop_browser": "actual Firebase on owned HTTPS trial: task CRUD/move, completion/progress, two-form field merge, dark/reload, backup/restore generations, recovery, cross-tab logout checked; see browser-ui-results-20261104.json",
   "ipad_safari": "owner_reported_pass: phase 1 online same-account realtime sync, task addition/completion/progress; not agent-observed",
   "android_chrome": "owner_reported_pass: phase 1 online same-account realtime sync, task addition/completion/progress; not agent-observed",
-  "installed_pwa": "not_run",
+  "installed_pwa": {
+    "ipad": "owner_reported_pass: home screen boot, offline add/edit, offline shutdown/restart persistence, reconnect sync",
+    "android": "owner_reported_pass: home screen boot, offline add/edit, offline shutdown/restart persistence, reconnect sync",
+    "evidence": "owner response to explicit phase 2 steps, not agent observation"
+  },
   "separate_https_trial": {
     "url": "https://hitotsuzutsu-trial.vercel.app/",
     "status": "owned_vercel_project_ready",
@@ -32,9 +36,10 @@
     "source_commit": "fa08c440d80e99efb44b7f01c8e4022fb2e88aa7",
     "desktopHttpsBootVerified": true,
     "serviceWorkerReadyMessageObserved": true,
-    "realOfflineRestartVerified": false,
+    "realOfflineRestartVerified": true,
     "authenticatedBrowserFlow": "A to B to A UI and recovery-export UID/task/subject/theme/history isolation verified; switching with unsent offline changes not verified",
-    "authorizedDomainAdded": false
+    "authorizedDomainAdded": false,
+    "realOfflineRestartEvidence": "owner_reported_on_both_home_screen_PWAs"
   },
   "github_branch_creation": "succeeded_after_permission_update",
   "github_push": "cli_authentication_unavailable",
@@ -49,6 +54,10 @@
     "source": "owner response to requested phase 1 steps",
     "scope": "iPad Safari and Android Chrome online reciprocal sync",
     "reported_result": "全て上手くいったよ。リアルタイムで同期されてる",
-    "installed_pwa_and_offline": "not_yet_verified"
+    "installed_pwa_and_offline": {
+      "reported_result": "どちらも完璧",
+      "scope": "both iPad and Android phase 2 steps passed by owner report",
+      "excluded": "physical conflict/deletion/account switching with unsent changes, all migration paths, email receipt"
+    }
   }
 }

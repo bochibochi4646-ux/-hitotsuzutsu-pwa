@@ -23,10 +23,6 @@
     "logged_out_status_showed_initial_migration": "fix is present in deployed public engine.js (byte-for-byte matches source); B logout in previously open page still used old JS; label must be rechecked after new build loads, next logout"
   },
   "not_verified": [
-    "real network-off restart",
-    "iPad Safari",
-    "Android Chrome",
-    "installed home screen PWA",
     "password reset email receipt",
     "all migration choices through browser UI",
     "account switching with unsent offline changes",
@@ -61,5 +57,6 @@
     "b_week_progress": "1/4 (25%)",
     "b_cloud_history_count": 3,
     "queue_scope": "both fully synchronized at switching; switching with unsent changes still not verified in real browser"
-  }
+  },
+  "physical_test_reference": "DEVICE_TESTS.md: owner-reported online browser and offline/restart home screen PWA success on both devices; separate from desktop browser checks"
 }
