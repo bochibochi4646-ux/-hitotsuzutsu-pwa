@@ -33,3 +33,6 @@ dialog{width:min(440px,calc(100vw - 32px));padding:0;border:1px solid var(--bord
 .field input[type=date]::-webkit-date-and-time-value{min-width:0}
 
 .week-column[data-plan-date]{scroll-margin-top:16px}
+
+/* Keep task-kind details out of the layout when hidden, including flex fields. */
+#calendar-form [hidden]{display:none!important}.task-ics{margin:0 0 3px;padding:5px 0}

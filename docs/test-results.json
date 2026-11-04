@@ -2,7 +2,7 @@
   "date_jst": "2026-11-04",
   "base_main": "dbc3a90937c005a363305cdca0fea0e22b611319",
   "logic_and_fake_indexeddb": {
-    "passed": 41,
+    "passed": 47,
     "failed": 0
   },
   "firestore_and_auth_emulators": {
@@ -106,5 +106,33 @@
     "new_native_device_test": "not_performed",
     "firebase_rules_engine_changed": false,
     "production_changed": false
+  },
+  "ics_kind_import": {
+    "date_jst": "2026-11-04",
+    "logic_tests_passed": 47,
+    "new_tests": 6,
+    "build_syntax_diff_check": "passed",
+    "browser_local": {
+      "widths_px": [
+        390,
+        820
+      ],
+      "passed": [
+        "add dialog file chooser",
+        "mixed daily/fixed/one-day import",
+        "edit name and one-day date",
+        "home and selected weekly date display",
+        "settings entry default fixed"
+      ]
+    },
+    "new_emulator_run": false,
+    "new_real_firebase_run": false,
+    "new_physical_device_run": false,
+    "rules_and_schema_changed": false,
+    "limits": [
+      "no recurrence expansion for one-day; DTSTART only",
+      "ignore times; fixed uses weekly pattern and shared start",
+      "monthly/yearly recurrence requires warning and weekday confirmation"
+    ]
   }
 }
