@@ -254,3 +254,5 @@ AndroidとiPadのホーム画面PWAで、オンライン起動・同期済み→
 所有者のiPad Chromeの写真で、追加タスクの登録日と期限が2列の幅を超えて重なっていた。styles.cssで2列をrepeat(2,minmax(0,1fr))にし、フォーム入力へmin-width:0/max-width:100%、dateへappearance:noneと論理幅制約、WebKitの日付表示へmin-width:0を指定。元の2列レイアウト・色・日付ピッカー機能・保存処理は維持。Service Workerのビルドハッシュも更新。
 
 npm run build成功。実CSSと同じ日付フォームを使ったローカルChrome表示確認で、viewport 360/390/768/820/1180pxすべて入力欄が領域内に収まり重なりなし。幅360/390の隙間10px、768/820/1180の隙間12px。iPadのWebKitでの修正後実機確認は本人待ち。写真から原因を推定しCSSを修正したもので、Chromeで元のiPad症状を完全再現したという意味ではない。追加の細かな同期試験は再開しない。main・本番GitHub Pagesは変更しない。
+
+修正コミットa1a6d1a01c0fc70fca6b246f3759d8e0c5cdccd0を試用専用Vercelへ配置。配置ID dpl_CJsBxjxbAobZv7ecKbhUBV6dRsHN、READY、固定試用URLは同じ。配布された新規オリジンのChromeで追加フォームを開き、期限を入力して登録日と独立して変更できること、日付欄間隔12pxで重なりなし、appearance:none/min-width:0pxが適用されたことを確認。既存の試用端末はオンラインで再読込し、一度閉じて開き直して新しいService WorkerのCSSを読み込む。サイトデータの削除は行わない。iPadで写真と同じ状態の修正後確認はまだ。
