@@ -1,0 +1,44 @@
+{
+  "date_jst": "2026-11-04",
+  "url": "https://hitotsuzutsu-trial.vercel.app/",
+  "environment": "cloud desktop Chrome; actual Firebase; two tabs share the same browser profile and IndexedDB",
+  "test_data_only": true,
+  "checks": {
+    "authenticated_initial_cloud_ready": "passed",
+    "daily_fixed_extra_creation": "passed",
+    "cross_tab_task_and_completion_updates": "passed",
+    "daily_and_weekly_progress": "passed",
+    "two_open_forms_name_then_subject_preserve_both": "passed",
+    "dark_mode_and_online_reload_session": "passed",
+    "extra_move_to_next_day": "passed",
+    "recurring_soft_delete_reflected_other_tab": "passed",
+    "legacy_backup_format_version_and_no_password_field": "passed",
+    "restore_confirmation_mentions_all_devices_and_deletions": "passed",
+    "restore_new_generation_reflected_other_tab": "passed",
+    "recovery_export_uid_consistency_old_generation_retained": "passed",
+    "offline_recovery_script_reconstructs_prior_temporary_task": "passed",
+    "cross_tab_logout_clears_unsaved_form_and_account_screen": "passed"
+  },
+  "found_issue": {
+    "logged_out_status_showed_initial_migration": "fixed in sync/engine.js; awaiting trial deployment verification"
+  },
+  "not_verified": [
+    "two different accounts in browser UI",
+    "real network-off restart",
+    "iPad Safari",
+    "Android Chrome",
+    "installed home screen PWA",
+    "password reset email receipt",
+    "all migration choices through browser UI"
+  ],
+  "fixture_summary": {
+    "daily": "同期テスト・毎日・編集済み",
+    "fixed": "同期テスト・固定",
+    "extra": "同期テスト・追加, moved to 2026-11-05",
+    "today_completed": 1,
+    "week_total": 6,
+    "week_percent": 17,
+    "theme": "dark"
+  },
+  "raw_account_information_committed": false
+}

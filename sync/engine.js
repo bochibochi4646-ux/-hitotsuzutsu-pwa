@@ -10,7 +10,7 @@ export class SyncEngine extends EventTarget{
   token(){return {...this.scope,epoch:this.epoch};}
   current(t){return t.epoch===this.epoch&&t.uid===this.scope.uid&&t.generation===this.scope.generation&&t.mode===this.scope.mode;}
   assert(t){if(!this.current(t))throw new Error('アカウントが切り替わったよ。もう一度操作してね。');}
-  status(){if(this.error)return '同期エラー（変更は端末に保持）';if(this.scope.mode==='locked')return 'ログイン確認中';if(this.scope.mode==='legacy')return this.message;if(!this.scope.generation||!this.accepted)return '初回移行待ち';if(!globalThis.navigator?.onLine)return 'オフライン';if(this.sending||!this.serverReady)return '同期中';return this.pendingCount?'同期中':'同期済み';}
+  status(){if(this.error)return '同期エラー（変更は端末に保持）';if(this.scope.mode==='locked')return 'ログイン確認中';if(this.scope.mode==='signed-out')return '未ログイン';if(this.scope.mode==='legacy')return this.message;if(!this.scope.generation||!this.accepted)return '初回移行待ち';if(!globalThis.navigator?.onLine)return 'オフライン';if(this.sending||!this.serverReady)return '同期中';return this.pendingCount?'同期中':'同期済み';}
   invalidate(){this.epoch++;this.serverReady=false;this.serverMetaReady=false;this.serverCellsReady=false;this.error='';this.accepted=false;this.cloudMeta=undefined;this.pendingCount=0;this.sending=false;this.scope={mode:'locked',uid:null,generation:null};for(const stop of this.stops)stop();this.stops=[];this.emit('scope');}
   async start(config){
     await openLocal();

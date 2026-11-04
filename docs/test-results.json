@@ -20,7 +20,7 @@
     "failed": 0,
     "scope": "real Firebase client SDK in Node; 2 test accounts; not physical devices"
   },
-  "desktop_browser": "local_HTTP_original_UI_add_complete_progress_reload_settings_checked",
+  "desktop_browser": "actual Firebase on owned HTTPS trial: task CRUD/move, completion/progress, two-form field merge, dark/reload, backup/restore generations, recovery, cross-tab logout checked; see browser-ui-results-20261104.json",
   "ipad_safari": "not_run",
   "android_chrome": "not_run",
   "installed_pwa": "not_run",
@@ -33,7 +33,7 @@
     "desktopHttpsBootVerified": true,
     "serviceWorkerReadyMessageObserved": true,
     "realOfflineRestartVerified": false,
-    "authenticatedBrowserFlow": "waiting_for_test_account_signup",
+    "authenticatedBrowserFlow": "verified_account_A_two_tabs; account_B_pending",
     "authorizedDomainAdded": false
   },
   "github_branch_creation": "succeeded_after_permission_update",
