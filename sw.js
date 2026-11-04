@@ -1,4 +1,4 @@
-const CACHE='hitotsuzutsu-independent-7801aaabf124b0cb';
+const CACHE='hitotsuzutsu-independent-69ec54c8cac2647f';
 const FILES=['./','./index.html','./styles.css','./app.js','./core.js','./storage.js','./legacy-storage.js','./firebase-config.js','./sync/model.js','./sync/local.js','./sync/engine.js','./sync/ui.js','./vendor/firebase.js','./calendar.js','./celebration.js','./help.js','./help.html','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(FILES);await self.skipWaiting();})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('hitotsuzutsu-independent-')&&key!==CACHE)await caches.delete(key);await self.clients.claim();})()));

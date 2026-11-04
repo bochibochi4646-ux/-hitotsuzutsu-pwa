@@ -24,7 +24,7 @@ const shortDate=d=>`${Number(d.slice(5,7))}/${Number(d.slice(8,10))}`;
 function displayedDay(){return screen==='home'?today():selectedDay;}
 function bar(p){return `<div class="bar" role="progressbar" aria-label="進捗" aria-valuenow="${p.percent}" aria-valuemin="0" aria-valuemax="100"><div class="bar-fill" style="width:${p.percent}%"></div></div>`;}
 function notify(message){const t=$('#toast');t.textContent=message;t.classList.add('visible');clearTimeout(notify.timer);notify.timer=setTimeout(()=>t.classList.remove('visible'),3200);}
-function status(){const el=$('.save-status');if(el){el.classList.toggle('error',!!saveError);el.innerHTML=`<i class="status-dot"></i>${esc(saveError?'保存できていないよ':saving?'保存中…':sync.status())}`;}}
+function status(){for(const label of document.querySelectorAll('[data-sync-status]'))label.textContent=sync.status()+(sync.error?'：'+sync.error:'');const el=$('.save-status');if(el){el.classList.toggle('error',!!saveError);el.innerHTML=`<i class="status-dot"></i>${esc(saveError?'保存できていないよ':saving?'保存中…':sync.status())}`;}}
 function progressContext(){const date=displayedDay();return {date,week:screen==='plan'&&view==='week',key:screen==='settings'?null:`${screen==='plan'&&view==='week'?'week':'day'}:${date}`};}
 function scopedProgress(s,c){return c.week?weekProgress(s,c.date):progress(tasksOn(s,c.date));}
 async function commit(fn,message,{celebrate=false}={}){
