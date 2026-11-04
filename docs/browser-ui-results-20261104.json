@@ -20,16 +20,17 @@
     "cross_tab_logout_clears_unsaved_form_and_account_screen": "passed"
   },
   "found_issue": {
-    "logged_out_status_showed_initial_migration": "fixed and deployed READY; Node signed-out lifecycle check passed; next authenticated browser logout verification pending"
+    "logged_out_status_showed_initial_migration": "fix is present in deployed public engine.js (byte-for-byte matches source); B logout in previously open page still used old JS; label must be rechecked after new build loads, next logout"
   },
   "not_verified": [
-    "two different accounts in browser UI",
     "real network-off restart",
     "iPad Safari",
     "Android Chrome",
     "installed home screen PWA",
     "password reset email receipt",
-    "all migration choices through browser UI"
+    "all migration choices through browser UI",
+    "account switching with unsent offline changes",
+    "signed-out label after the newly activated service worker build"
   ],
   "fixture_summary": {
     "daily": "同期テスト・毎日・編集済み",
@@ -40,5 +41,25 @@
     "week_percent": 17,
     "theme": "dark"
   },
-  "raw_account_information_committed": false
+  "raw_account_information_committed": false,
+  "account_isolation": {
+    "state": "A_to_B_to_A_browser_UI_and_recovery_exports_verified",
+    "checks": {
+      "different_uid": true,
+      "a_vaults_only_a": true,
+      "b_vaults_only_b": true,
+      "a_does_not_include_b_uid": true,
+      "b_does_not_include_a_uid": true,
+      "a_does_not_include_b_tasks_or_subject": true,
+      "b_does_not_include_a_tasks": true,
+      "a_outbox_empty": true,
+      "b_outbox_empty": true
+    },
+    "a_theme": "dark",
+    "b_theme": "light",
+    "a_week_progress": "1/6 (17%)",
+    "b_week_progress": "1/4 (25%)",
+    "b_cloud_history_count": 3,
+    "queue_scope": "both fully synchronized at switching; switching with unsent changes still not verified in real browser"
+  }
 }

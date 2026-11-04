@@ -33,7 +33,7 @@
     "desktopHttpsBootVerified": true,
     "serviceWorkerReadyMessageObserved": true,
     "realOfflineRestartVerified": false,
-    "authenticatedBrowserFlow": "verified_account_A_two_tabs; account_B_pending",
+    "authenticatedBrowserFlow": "A to B to A UI and recovery-export UID/task/subject/theme/history isolation verified; switching with unsent offline changes not verified",
     "authorizedDomainAdded": false
   },
   "github_branch_creation": "succeeded_after_permission_update",
