@@ -57,7 +57,14 @@
     "installed_pwa_and_offline": {
       "reported_result": "どちらも完璧",
       "scope": "both iPad and Android phase 2 steps passed by owner report",
-      "excluded": "physical conflict/deletion/account switching with unsent changes, all migration paths, email receipt"
+      "excluded": "other physical conflicts/account switching with unsent changes, all migration paths, email receipt"
+    },
+    "offline_deletion": {
+      "date_jst": "2026-11-04",
+      "reported_result": "上手くいってるよ",
+      "scope": "Android stale offline name edit versus iPad online deletion; reconnect without resurrection and both synced",
+      "evidence": "owner response to explicit deletion test steps; not agent-observed",
+      "runtime_surface": "trial app, exact browser versus home screen mode not separately specified"
     }
   }
 }
