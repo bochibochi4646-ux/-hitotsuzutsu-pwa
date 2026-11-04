@@ -32,8 +32,8 @@
     "url": "https://hitotsuzutsu-trial.vercel.app/",
     "status": "owned_vercel_project_ready",
     "permanentOwnershipVerified": true,
-    "deployment_id": "dpl_BCau6So2ps6yAQifinsz9XuboELR",
-    "source_commit": "3488cd1c476e1332531be37c29f10f2b973f1c52",
+    "deployment_id": "dpl_CLfPGwihVKf2nxpjwpDB18cwrVVe",
+    "source_commit": "b55ff15f6f0378c12dd62d519e7d7d22ffe33346",
     "desktopHttpsBootVerified": true,
     "serviceWorkerReadyMessageObserved": true,
     "realOfflineRestartVerified": true,
@@ -133,6 +133,9 @@
       "no recurrence expansion for one-day; DTSTART only",
       "ignore times; fixed uses weekly pattern and shared start",
       "monthly/yearly recurrence requires warning and weekday confirmation"
-    ]
+    ],
+    "source_commit": "b55ff15f6f0378c12dd62d519e7d7d22ffe33346",
+    "deployment_id": "dpl_CLfPGwihVKf2nxpjwpDB18cwrVVe",
+    "deployed_https_browser": "passed: task dialog ICS chooser, mixed kinds selection, 3 registered tasks in 3 sections; signed-out test origin"
   }
 }
