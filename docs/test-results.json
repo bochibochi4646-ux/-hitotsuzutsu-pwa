@@ -32,8 +32,8 @@
     "url": "https://hitotsuzutsu-trial.vercel.app/",
     "status": "owned_vercel_project_ready",
     "permanentOwnershipVerified": true,
-    "deployment_id": "dpl_6aUGCvi95PzGWQmprdN6TnhjpnKa",
-    "source_commit": "fa08c440d80e99efb44b7f01c8e4022fb2e88aa7",
+    "deployment_id": "dpl_4gmad94eASu5mVukj7UhgDKYANBQ",
+    "source_commit": "87d7474712cbf4e94d966061f99016c92c065bd9",
     "desktopHttpsBootVerified": true,
     "serviceWorkerReadyMessageObserved": true,
     "realOfflineRestartVerified": true,
@@ -73,5 +73,16 @@
     "reason": "owner does not need exhaustive account switching and rare-path device tests",
     "unverified_stays_unverified": true,
     "production_release_authorized": false
+  },
+  "final_review": {
+    "date_jst": "2026-11-04",
+    "logic_rerun_passed": 41,
+    "emulator_rerun_passed": 15,
+    "build_syntax_sw_assets": "passed",
+    "new_live_firebase_sdk_run": false,
+    "report": "docs/FINAL_REVIEW.md",
+    "fix": "refresh account panel status text on status events",
+    "phase": "trial_use_owner_will_report_issues",
+    "production_authorized": false
   }
 }
