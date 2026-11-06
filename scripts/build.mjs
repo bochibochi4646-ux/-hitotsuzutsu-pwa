@@ -1,0 +1,10 @@
+import {build} from 'esbuild';
+import {mkdir,copyFile,rm,readdir,readFile,writeFile} from 'node:fs/promises';
+await mkdir('dist',{recursive:true});for(const entry of await readdir('dist'))await rm('dist/'+entry,{recursive:true,force:true});await mkdir('dist/vendor',{recursive:true});await mkdir('dist/sync',{recursive:true});
+await mkdir('vendor',{recursive:true});
+await build({entryPoints:['sync/firebase-entry.js'],outfile:'vendor/firebase.js',bundle:true,format:'esm',minify:true,target:['safari16','chrome110'],legalComments:'eof'});
+await copyFile('vendor/firebase.js','dist/vendor/firebase.js');
+for(const name of await readdir('.'))if(/\.(js|css|html|png|svg|webmanifest)$/.test(name)||name==='.nojekyll'||name==='_headers')await copyFile(name,`dist/${name}`);
+for(const name of await readdir('sync'))if(name.endsWith('.js')&&name!=='firebase-entry.js')await copyFile(`sync/${name}`,`dist/sync/${name}`);
+const {createHash}=await import('node:crypto');const hash=createHash('sha256');for(const file of ['app.js','storage.js','sync/engine.js','sync/local.js','sync/model.js','sync/ui.js','firebase-config.js','reminder-config.js','reminders.js','reminders-client.js','reminder-sw.js','styles.css','vendor/firebase.js'])hash.update(await readFile(file));const sw=(await readFile('sw.js','utf8')).replace(/const CACHE='[^']+';/,`const CACHE='hitotsuzutsu-independent-${hash.digest('hex').slice(0,16)}';`);await writeFile('dist/sw.js',sw);await writeFile('sw.js',sw);
+console.log('Built independent static PWA in dist/; Firebase connection follows firebase-config.js.');

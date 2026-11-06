@@ -1,5 +1,6 @@
-const CACHE='hitotsuzutsu-independent-v1.3.1';
-const FILES=['./','./index.html','./styles.css','./app.js','./core.js','./storage.js','./calendar.js','./celebration.js','./help.js','./help.html','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
+importScripts('./reminder-sw.js');
+const CACHE='hitotsuzutsu-independent-64646d754b612a4f';
+const FILES=['./','./index.html','./styles.css','./app.js','./core.js','./storage.js','./legacy-storage.js','./firebase-config.js','./sync/model.js','./sync/local.js','./sync/engine.js','./sync/ui.js','./vendor/firebase.js','./calendar.js','./reminders.js','./reminders-client.js','./reminder-config.js','./reminder-sw.js','./celebration.js','./help.js','./help.html','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(FILES);await self.skipWaiting();})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('hitotsuzutsu-independent-')&&key!==CACHE)await caches.delete(key);await self.clients.claim();})()));
 self.addEventListener('fetch',event=>{if(event.request.method!=='GET')return;const url=new URL(event.request.url),scope=new URL(self.registration.scope);if(url.origin!==scope.origin||!url.pathname.startsWith(scope.pathname))return;

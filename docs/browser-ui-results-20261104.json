@@ -1,0 +1,62 @@
+{
+  "date_jst": "2026-11-04",
+  "url": "https://hitotsuzutsu-trial.vercel.app/",
+  "environment": "cloud desktop Chrome; actual Firebase; two tabs share the same browser profile and IndexedDB",
+  "test_data_only": true,
+  "checks": {
+    "authenticated_initial_cloud_ready": "passed",
+    "daily_fixed_extra_creation": "passed",
+    "cross_tab_task_and_completion_updates": "passed",
+    "daily_and_weekly_progress": "passed",
+    "two_open_forms_name_then_subject_preserve_both": "passed",
+    "dark_mode_and_online_reload_session": "passed",
+    "extra_move_to_next_day": "passed",
+    "recurring_soft_delete_reflected_other_tab": "passed",
+    "legacy_backup_format_version_and_no_password_field": "passed",
+    "restore_confirmation_mentions_all_devices_and_deletions": "passed",
+    "restore_new_generation_reflected_other_tab": "passed",
+    "recovery_export_uid_consistency_old_generation_retained": "passed",
+    "offline_recovery_script_reconstructs_prior_temporary_task": "passed",
+    "cross_tab_logout_clears_unsaved_form_and_account_screen": "passed"
+  },
+  "found_issue": {
+    "logged_out_status_showed_initial_migration": "fix is present in deployed public engine.js (byte-for-byte matches source); B logout in previously open page still used old JS; label must be rechecked after new build loads, next logout"
+  },
+  "not_verified": [
+    "password reset email receipt",
+    "all migration choices through browser UI",
+    "account switching with unsent offline changes",
+    "signed-out label after the newly activated service worker build"
+  ],
+  "fixture_summary": {
+    "daily": "同期テスト・毎日・編集済み",
+    "fixed": "同期テスト・固定",
+    "extra": "同期テスト・追加, moved to 2026-11-05",
+    "today_completed": 1,
+    "week_total": 6,
+    "week_percent": 17,
+    "theme": "dark"
+  },
+  "raw_account_information_committed": false,
+  "account_isolation": {
+    "state": "A_to_B_to_A_browser_UI_and_recovery_exports_verified",
+    "checks": {
+      "different_uid": true,
+      "a_vaults_only_a": true,
+      "b_vaults_only_b": true,
+      "a_does_not_include_b_uid": true,
+      "b_does_not_include_a_uid": true,
+      "a_does_not_include_b_tasks_or_subject": true,
+      "b_does_not_include_a_tasks": true,
+      "a_outbox_empty": true,
+      "b_outbox_empty": true
+    },
+    "a_theme": "dark",
+    "b_theme": "light",
+    "a_week_progress": "1/6 (17%)",
+    "b_week_progress": "1/4 (25%)",
+    "b_cloud_history_count": 3,
+    "queue_scope": "both fully synchronized at switching; switching with unsent changes still not verified in real browser"
+  },
+  "physical_test_reference": "DEVICE_TESTS.md: owner-reported online browser and offline/restart home screen PWA success on both devices; separate from desktop browser checks"
+}

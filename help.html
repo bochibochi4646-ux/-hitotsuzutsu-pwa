@@ -1,5 +1,5 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>説明書｜ひとつずつ。</title><link rel="stylesheet" href="./styles.css"></head><body><main class="readme-page"><a class="btn" href="./">← アプリに戻る</a><article class="readme"><h1>ひとつずつ。独立版PWA v1.3.1</h1>
-<p>ビルドやサーバー側プログラムなしで動く週間ToDo。HTML・CSS・JavaScript・画像だけの構成。ログイン・AI API・外部フォント・解析サービス・クラウド同期は使わない。タスクは端末のIndexedDBに保存する。</p>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>説明書｜ひとつずつ。</title><link rel="stylesheet" href="./styles.css"></head><body><main class="readme-page"><a class="btn" href="./">← アプリに戻る</a><article class="readme"><h1>ひとつずつ。独立版PWA v2.0 開発版</h1>
+<p>ビルドやサーバー側プログラムなしで動く週間ToDo。HTML・CSS・JavaScript・画像だけの構成。未ログインではIndexedDBへ保存。Firebase接続設定を確認して有効化した後は、メールとパスワードによる認証と同一アカウントの端末間同期を利用できる。AI API・外部フォント・解析サービスは使わない。</p>
 <h2>公開前の準備：今のタスクを引き継ぐ</h2>
 <ol>
 <li>旧アプリの「設定 → データ管理 → 管理ファイルを書き出す」でJSONを保存。</li>
@@ -39,11 +39,11 @@
 <h2>操作</h2>
 <ul>
 <li>タップで完了・未完了。長押しまたは「…」から編集・移動・削除・並び替え。</li>
-<li>追加画面で毎日・固定・追加の種類を選択。</li>
-<li>未完了の追加タスクは翌日に繰り越す。固定・毎日の完了は日ごとに独立。</li>
-<li>週間計画は日曜日はじまり。1日／7日表示、横スワイプで移動。</li>
+<li>追加画面で毎日・固定・1日の種類を選択。</li>
+<li>未完了の1日タスクは翌日に繰り越す。固定・毎日の完了は日ごとに独立。</li>
+<li>ホームは今日のタスク、週間計画は日曜日はじまりの7日分。週間計画を開くと今日の欄へ移動。横スワイプで前週・翌週へ。</li>
 <li>設定から科目・カラー・テーマ・毎日／固定タスクを変更。</li>
-<li>ICSから曜日と予定名を固定タスクへ取り込める。科目の自動判定結果は登録前に修正できる。</li>
+<li>追加画面・設定の「ICSから追加」から、予定ごとに毎日・固定・1日タスクを選んで取り込める。1日タスクはICSの開始日に1件だけ登録し、日付を変更できる。繰り返しや追加日付の自動展開はせず、時刻は使わない。名前・科目・曜日も登録前に修正できる。</li>
 <li>100％達成時に紙吹雪。端末で動きを減らす設定が有効なときは演出を省く。</li>
 </ul>
 <h2>更新とローカル検証</h2>
