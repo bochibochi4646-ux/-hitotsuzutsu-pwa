@@ -5,10 +5,13 @@
   "scripts": {
     "test": "node --test tests/*.test.js",
     "build": "node scripts/build.mjs",
-    "test:rules": "firebase emulators:exec --only firestore,auth --project demo-hitotsuzutsu \"node --test tests/rules/*.test.js\""
+    "test:rules": "firebase emulators:exec --only firestore,auth --project demo-hitotsuzutsu \"node --test tests/rules/*.test.js\"",
+    "build:notifications": "esbuild notifications/worker.js --bundle --format=esm --platform=browser --target=es2022 --outfile=notifications/dist/worker.js"
   },
   "dependencies": {
-    "firebase": "13.2.0"
+    "@block65/webcrypto-web-push": "2.0.0",
+    "firebase": "13.2.0",
+    "jose": "6.2.15"
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "6.0.0",

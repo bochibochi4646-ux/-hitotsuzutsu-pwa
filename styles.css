@@ -36,3 +36,5 @@ dialog{width:min(440px,calc(100vw - 32px));padding:0;border:1px solid var(--bord
 
 /* Keep task-kind details out of the layout when hidden, including flex fields. */
 #calendar-form [hidden]{display:none!important}.task-ics{margin:0 0 3px;padding:5px 0}
+
+.reminder-toggle{display:flex;align-items:center;gap:10px;font-size:12px}.reminder-toggle input{width:18px;height:18px;accent-color:var(--accent)}#reminder-form details{margin-top:15px}#reminder-form summary{cursor:pointer}

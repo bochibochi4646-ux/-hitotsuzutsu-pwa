@@ -2,7 +2,7 @@
   "date_jst": "2026-11-04",
   "base_main": "dbc3a90937c005a363305cdca0fea0e22b611319",
   "logic_and_fake_indexeddb": {
-    "passed": 47,
+    "passed": 61,
     "failed": 0
   },
   "firestore_and_auth_emulators": {
@@ -137,5 +137,24 @@
     "source_commit": "b55ff15f6f0378c12dd62d519e7d7d22ffe33346",
     "deployment_id": "dpl_CLfPGwihVKf2nxpjwpDB18cwrVVe",
     "deployed_https_browser": "passed: task dialog ICS chooser, mixed kinds selection, 3 registered tasks in 3 sections; signed-out test origin"
+  },
+  "notifications": {
+    "date_jst": "2026-11-06",
+    "state": "implemented_and_logic_tested_backend_connection_pending",
+    "default_time": "20:00",
+    "logic_tests_total": 61,
+    "notification_tests": 14,
+    "worker_sql_and_jwt_and_encryption": "tested_in_Node_SQLite_and_WebCrypto_with_mock_transport",
+    "cloudflare_emulator": "not_run",
+    "cloudflare_live": "not_deployed",
+    "new_real_firebase_test": "not_run",
+    "physical_notifications": "not_tested",
+    "pwa_notification_reception": "not_tested",
+    "service_url": null,
+    "static_trial": "separate_preview_only_intended",
+    "stable_trial_unchanged": true,
+    "rules_changed": false,
+    "production_changed": false,
+    "handoff": "notifications/README.md"
   }
 }
