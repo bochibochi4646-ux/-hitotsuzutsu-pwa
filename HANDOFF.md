@@ -304,3 +304,7 @@ Vercel HobbyのCron制限を公式確認し、送信は所有者のCloudflare Wo
 現時点は実装・自動テスト61件成功・両ビルド成功。Cloudflare接続/配置、PWAの実送信URL、実通知・実機受信は未完了。reminder-config.jsはnullのまま、UIは接続待ちを示す。設定オン/テストは無効。以前の試用版が正常なため、通知機能は別プレビューにだけ配置し、固定試用URLへの切替は送信側接続後にする。main/本番Pagesは変更しない。
 
 詳細/費用/制限/セットアップ/再開はnotifications/README.md。Cloudflare管理用の十分な連携は見つからず、不要な代替プラグインは提案していない。送信機能を具体的なコードと試験まで用意した上で、本人のCloudflareログインを依頼する。チャットへの秘密キー・パスワード・認証コード貼付は不要。本人実機の通知許可/予定通知の確認は接続後に必要。
+
+通知コードはGitHubソース845b92c3d7bf5cedf168fd7e2f227bfa1599332aへ保存済み。通知確認専用プレビュー https://hitotsuzutsu-trial-i039y5dqr-nnn-5bf2.vercel.app/ （dpl_EE2vnjD5yfmxhWPhK9MKh5sTMCCr / READY / targetなし / aliasなし）へ配置した。Vercel APIはtarget="preview"を400で拒否したので、公式APIに沿ってtargetを省略して成功。失敗配置を成功扱いにしていない。既存固定試用URLはd12acb8の配置のまま。
+
+新規プレビューのChromeでホーム起動・設定・20:00初期値・通知文例・未ログイン時の無効化・オフライン準備表示を確認。認証入力やOS通知許可/実配信は行っていない。初回クラウド選択直後にも通知設定を有効なUIDへ紐づける分岐を追加し、61件を再実行して成功。通知の本人接続はこれからCloudflare画面で引き継ぐ。

@@ -155,6 +155,11 @@
     "stable_trial_unchanged": true,
     "rules_changed": false,
     "production_changed": false,
-    "handoff": "notifications/README.md"
+    "handoff": "notifications/README.md",
+    "source_commit": "845b92c3d7bf5cedf168fd7e2f227bfa1599332a",
+    "preview_url": "https://hitotsuzutsu-trial-i039y5dqr-nnn-5bf2.vercel.app/",
+    "preview_deployment": "dpl_EE2vnjD5yfmxhWPhK9MKh5sTMCCr",
+    "preview_state": "READY",
+    "browser_smoke": "home/settings boot, 20:00 default, message examples, signed-out disabled controls, offline readiness; no real permission or push"
   }
 }
