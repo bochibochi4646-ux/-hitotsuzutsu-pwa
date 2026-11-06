@@ -50,6 +50,8 @@
 
 ## 検証の区分
 
+開発/テストにはNode.js 24を使用（node:sqlite）。完成PWAの実行にNode.jsは不要。
+
 自動テスト61件成功（元47 + 通知14）。Node SQLiteで実SQLを実行し、署名付きJWT、Web Push暗号化、スケジューラ、UID/日付/件数分離、オフライン停止capability、SWのログアウト抑止、クライアント設定分離を検証。mock fetchの成功を実通知の受信とは扱わない。
 
 ビルド・JS構文・Workerのブラウザ向けバンドル成功。Cloudflareエミュレーター/実Worker/通知に関する実Firebase SDK/実機/PWA通知の受信は未実施。既存Firebase Rulesテスト・SDK・本人実機の成功記録とは区別する。
