@@ -1,4 +1,4 @@
-const CACHE='hitotsuzutsu-independent-local-955dc470ca962fe5';
+const CACHE='hitotsuzutsu-independent-local-7f51a4601cce8db0';
 const FILES=['./','./index.html','./styles.css','./app.js','./core.js','./storage.js','./local-data.js','./local-ui.js','./sync/model.js','./calendar.js','./celebration.js','./help.js','./help.html','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(FILES);await self.skipWaiting();})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('hitotsuzutsu-independent-')&&key!==CACHE)await caches.delete(key);await self.clients.claim();})()));
