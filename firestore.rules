@@ -1,0 +1,93 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) { return request.auth != null && request.auth.uid == uid; }
+    function id(v) { return v is string && v.matches('^[a-zA-Z0-9_-]{1,100}$'); }
+    function date(v) { return v is string && v.matches('^(19|20|21)[0-9]{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])$'); }
+    function nilDate(v) { return v == null || date(v); }
+    function label(v) { return v is string && v.size() > 0 && v.size() <= 120; }
+    function rank(v) { return v is int && v >= 0 && v < 10000000; }
+    function validKey(k) {
+      return k.matches('^s~[a-zA-Z0-9_-]{1,100}~(name|color|order|gone)$')
+        || k.matches('^t~[a-zA-Z0-9_-]{1,100}~(kind|order|deletedFrom)$')
+        || k.matches('^v~[a-zA-Z0-9_-]{1,100}~[0-9]{4}-[0-9]{2}-[0-9]{2}~(name|subjectId|weekdays|deleted)$')
+        || k.matches('^e~[a-zA-Z0-9_-]{1,100}~(name|subjectId|originDate|due|order|completedDate|deletedFrom)$')
+        || k.matches('^g~[a-zA-Z0-9_-]{1,100}~[0-9]{4}-[0-9]{2}-[0-9]{2}~end$')
+        || k.matches('^r~[a-zA-Z0-9_-]{1,100}@[0-9]{4}-[0-9]{2}-[0-9]{2}~done$')
+        || k.matches('^o~[a-zA-Z0-9_-]{1,100}@[0-9]{4}-[0-9]{2}-[0-9]{2}~target$')
+        || k.matches('^p~(theme|dark|onboarded)~value$');
+    }
+    function typed(k,v) {
+      return (k.matches('^[sve]~.*~name$') && label(v))
+        || (k.matches('^s~.*~color$') && v is string && v.matches('^#[0-9a-fA-F]{6}$'))
+        || (k.matches('^[ste]~.*~order$') && rank(v))
+        || (k.matches('^s~.*~gone$') && v == true)
+        || (k.matches('^t~.*~kind$') && v in ['daily','fixed'])
+        || (k.matches('^[ve]~.*~subjectId$') && id(v))
+        || (k.matches('^v~.*~weekdays$') && v is list && v.size() <= 7 && v.toSet().size() == v.size() && v.toSet().hasOnly([0,1,2,3,4,5,6]))
+        || (k.matches('^v~.*~deleted$') && v is bool)
+        || (k.matches('^[te]~.*~deletedFrom$') && nilDate(v))
+        || (k.matches('^e~.*~originDate$') && date(v))
+        || (k.matches('^e~.*~(due|completedDate)$') && nilDate(v))
+        || (k.matches('^g~.*~end$') && nilDate(v) && (v == null || v >= k.split('~')[2]))
+        || (k.matches('^r~.*~done$') && v is bool)
+        || (k.matches('^o~.*~target$') && date(v))
+        || (k == 'p~theme~value' && v in ['green','blue','purple','pink','mono'])
+        || (k in ['p~dark~value','p~onboarded~value'] && v is bool);
+    }
+    function cell(k,d) {
+      return d.keys().hasAll(['value','removed','rev','opId']) && d.keys().hasOnly(['value','removed','rev','opId'])
+        && validKey(k) && (!(k.matches('^[vg]~.*')) || date(k.split('~')[2])) && (!(k.matches('^[ro]~.*')) || date(k.split('~')[1].split('@')[1])) && d.removed is bool && d.rev is int && d.rev >= 0 && id(d.opId)
+        && ((d.removed && d.value == null) || (!d.removed && typed(k,d.value)));
+    }
+    function meta(uid) { return /databases/$(database)/documents/users/$(uid)/sync/meta; }
+    function head(uid,g) { return /databases/$(database)/documents/users/$(uid)/generations/$(g); }
+    function audit(uid,g,op) { return /databases/$(database)/documents/users/$(uid)/generations/$(g)/operations/$(op); }
+    function sticky(k,old,next) {
+      return (!(k.matches('^[te]~.*~deletedFrom$') && old.value is string) || (!next.removed && next.value is string && next.value <= old.value))
+        && (!(k.matches('^s~.*~gone$') && old.value == true) || (!next.removed && next.value == true))
+        && (!(k.matches('^v~.*~deleted$') && old.value == true) || (!next.removed && next.value == true));
+    }
+    function activeWrite(uid,g,k,old,d) {
+      let m=getAfter(meta(uid)).data;
+      let a=getAfter(audit(uid,g,d.opId)).data;
+      return m.generation == g && m.lastOp == d.opId && m.rev == d.rev && a.rev == d.rev
+        && a.after[k] == d && a.before[k] == old;
+    }
+    match /users/{uid}/sync/meta {
+      allow read: if owner(uid);
+      function shape(d) { return d.keys().hasAll(['schema','generation','rev','lastOp']) && d.keys().hasOnly(['schema','generation','rev','lastOp']) && d.schema == 2 && id(d.generation) && d.rev is int && d.rev >= 0 && (d.lastOp == null || id(d.lastOp)); }
+      allow create: if owner(uid) && shape(request.resource.data) && request.resource.data.rev == 0 && request.resource.data.lastOp == null && getAfter(head(uid,request.resource.data.generation)).data.status == 'ready';
+      allow update: if owner(uid) && shape(request.resource.data) && (
+        (request.resource.data.generation == resource.data.generation && request.resource.data.rev == resource.data.rev+1 && getAfter(audit(uid,request.resource.data.generation,request.resource.data.lastOp)).data.rev == request.resource.data.rev)
+        || (request.resource.data.generation != resource.data.generation && request.resource.data.rev == 0 && request.resource.data.lastOp == null && getAfter(head(uid,request.resource.data.generation)).data.status == 'ready'));
+      allow delete: if false;
+    }
+    match /users/{uid}/generations/{g} {
+      allow read: if owner(uid);
+      allow create: if owner(uid) && id(g) && request.resource.data.keys().hasAll(['schema','status','count']) && request.resource.data.keys().hasOnly(['schema','status','count']) && request.resource.data.schema == 2 && request.resource.data.status == 'staging' && request.resource.data.count is int && request.resource.data.count >= 0 && request.resource.data.count <= 1000000;
+      allow update: if owner(uid) && resource.data.status == 'staging' && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']) && request.resource.data.status == 'ready';
+      allow delete: if false;
+      match /cells/{k} {
+        allow read: if owner(uid);
+        allow create: if owner(uid) && cell(k,request.resource.data) && (
+          (get(head(uid,g)).data.status == 'staging' && request.resource.data.rev == 0 && request.resource.data.opId == g)
+          || activeWrite(uid,g,k,null,request.resource.data));
+        allow update: if owner(uid) && cell(k,request.resource.data) && sticky(k,resource.data,request.resource.data) && activeWrite(uid,g,k,resource.data,request.resource.data);
+        allow delete: if false;
+      }
+      match /operations/{op} {
+        allow read: if owner(uid);
+        allow create: if owner(uid) && id(op) && request.resource.data.keys().hasAll(['schema','rev','at','before','after','base']) && request.resource.data.keys().hasOnly(['schema','rev','at','before','after','base'])
+          && request.resource.data.schema == 2 && request.resource.data.rev is int && request.resource.data.at == request.time
+          && request.resource.data.before is map && request.resource.data.after is map && request.resource.data.base is map
+          && request.resource.data.after.size() > 0 && request.resource.data.after.size() <= 100
+          && request.resource.data.before.keys() == request.resource.data.after.keys() && request.resource.data.base.keys() == request.resource.data.after.keys()
+          && getAfter(meta(uid)).data.generation == g && getAfter(meta(uid)).data.lastOp == op && getAfter(meta(uid)).data.rev == request.resource.data.rev && get(meta(uid)).data.rev+1 == request.resource.data.rev;
+        allow update,delete: if false;
+      }
+    }
+    // No broad user-path grant: unknown paths, nested paths, other UIDs denied.
+    match /{path=**} { allow read,write: if false; }
+  }
+}

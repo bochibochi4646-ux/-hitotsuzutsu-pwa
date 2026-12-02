@@ -3,6 +3,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test tests/*.test.js"
+    "test": "node --test tests/*.test.js",
+    "build": "node scripts/build.mjs",
+    "test:rules": "firebase emulators:exec --only firestore,auth --project demo-hitotsuzutsu \"node --test tests/rules/*.test.js\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "6.0.0",
+    "esbuild": "0.25.12",
+    "fake-indexeddb": "6.2.7",
+    "firebase": "13.2.0",
+    "firebase-tools": "15.34.2"
   }
 }

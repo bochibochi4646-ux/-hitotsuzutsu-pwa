@@ -1,0 +1,9 @@
+{
+  "indexes": [],
+  "fieldOverrides": [
+    {"collectionGroup": "cells", "fieldPath": "value", "indexes": []},
+    {"collectionGroup": "operations", "fieldPath": "before", "indexes": []},
+    {"collectionGroup": "operations", "fieldPath": "after", "indexes": []},
+    {"collectionGroup": "operations", "fieldPath": "base", "indexes": []}
+  ]
+}

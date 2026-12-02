@@ -1,0 +1,156 @@
+{
+  "date_jst": "2026-11-04",
+  "base_main": "dbc3a90937c005a363305cdca0fea0e22b611319",
+  "logic_and_fake_indexeddb": {
+    "passed": 47,
+    "failed": 0
+  },
+  "firestore_and_auth_emulators": {
+    "project": "demo-hitotsuzutsu",
+    "passed": 15,
+    "failed": 0
+  },
+  "rules_playground": {
+    "passed": 4,
+    "failed": 0,
+    "state": "unpublished_rules_simulation_only"
+  },
+  "real_firebase_sdk": {
+    "passed": 12,
+    "failed": 0,
+    "scope": "real Firebase client SDK in Node; 2 test accounts; not physical devices"
+  },
+  "desktop_browser": "actual Firebase on owned HTTPS trial: task CRUD/move, completion/progress, two-form field merge, dark/reload, backup/restore generations, recovery, cross-tab logout checked; see browser-ui-results-20261104.json",
+  "ipad_safari": "owner_reported_pass: phase 1 online same-account realtime sync, task addition/completion/progress; not agent-observed",
+  "android_chrome": "owner_reported_pass: phase 1 online same-account realtime sync, task addition/completion/progress; not agent-observed",
+  "installed_pwa": {
+    "ipad": "owner_reported_pass: home screen boot, offline add/edit, offline shutdown/restart persistence, reconnect sync",
+    "android": "owner_reported_pass: home screen boot, offline add/edit, offline shutdown/restart persistence, reconnect sync",
+    "evidence": "owner response to explicit phase 2 steps, not agent observation"
+  },
+  "separate_https_trial": {
+    "url": "https://hitotsuzutsu-trial.vercel.app/",
+    "status": "owned_vercel_project_ready",
+    "permanentOwnershipVerified": true,
+    "deployment_id": "dpl_CLfPGwihVKf2nxpjwpDB18cwrVVe",
+    "source_commit": "b55ff15f6f0378c12dd62d519e7d7d22ffe33346",
+    "desktopHttpsBootVerified": true,
+    "serviceWorkerReadyMessageObserved": true,
+    "realOfflineRestartVerified": true,
+    "authenticatedBrowserFlow": "A to B to A UI and recovery-export UID/task/subject/theme/history isolation verified; switching with unsent offline changes not verified",
+    "authorizedDomainAdded": false,
+    "realOfflineRestartEvidence": "owner_reported_on_both_home_screen_PWAs"
+  },
+  "github_branch_creation": "succeeded_after_permission_update",
+  "github_push": "cli_authentication_unavailable",
+  "pull_request": "https://github.com/bochibochi4646-ux/-hitotsuzutsu-pwa/pull/1",
+  "production_changes": "GitHub Pages/main unchanged; owner published Firebase Rules; only isolated fixture data/accounts created",
+  "github_save": "succeeded_via_connector_api_tree_verified",
+  "implementation_commit": "a708723d9a59f9e6fff1c07cf2a6788ef1dec6e9",
+  "firebase_console": "verified_project_config_auth_domains_spark_db_and_original_rules",
+  "firebase_rules_status": "owner_published_version_observed_and_live_authorization_verified",
+  "physical_device_report": {
+    "date_jst": "2026-11-04",
+    "source": "owner response to requested phase 1 steps",
+    "scope": "iPad Safari and Android Chrome online reciprocal sync",
+    "reported_result": "全て上手くいったよ。リアルタイムで同期されてる",
+    "installed_pwa_and_offline": {
+      "reported_result": "どちらも完璧",
+      "scope": "both iPad and Android phase 2 steps passed by owner report",
+      "excluded": "other physical conflicts/account switching with unsent changes, all migration paths, email receipt"
+    },
+    "offline_deletion": {
+      "date_jst": "2026-11-04",
+      "reported_result": "上手くいってるよ",
+      "scope": "Android stale offline name edit versus iPad online deletion; reconnect without resurrection and both synced",
+      "evidence": "owner response to explicit deletion test steps; not agent-observed",
+      "runtime_surface": "trial app, exact browser versus home screen mode not separately specified"
+    }
+  },
+  "additional_manual_testing": {
+    "state": "deferred_by_owner",
+    "date_jst": "2026-11-04",
+    "reason": "owner does not need exhaustive account switching and rare-path device tests",
+    "unverified_stays_unverified": true,
+    "production_release_authorized": false
+  },
+  "final_review": {
+    "date_jst": "2026-11-04",
+    "logic_rerun_passed": 41,
+    "emulator_rerun_passed": 15,
+    "build_syntax_sw_assets": "passed",
+    "new_live_firebase_sdk_run": false,
+    "report": "docs/FINAL_REVIEW.md",
+    "fix": "refresh account panel status text on status events",
+    "phase": "trial_use_owner_will_report_issues",
+    "production_authorized": false
+  },
+  "home_week_view": {
+    "date_jst": "2026-11-04",
+    "source_commit": "3488cd1c476e1332531be37c29f10f2b973f1c52",
+    "logic_tests_passed": 41,
+    "build_and_syntax": "passed",
+    "local_browser_widths_px": [
+      390,
+      820,
+      1366
+    ],
+    "verified": [
+      "home today only and daily progress",
+      "weekly seven days",
+      "today scroll focus on tab entry",
+      "previous/next week and today return",
+      "add task without scrolling back to Sunday"
+    ],
+    "deployed_https_smoke": "passed: fresh deployment and stable trial home; fresh deployment weekly seven days",
+    "new_native_device_test": "not_performed",
+    "firebase_rules_engine_changed": false,
+    "production_changed": false
+  },
+  "ics_kind_import": {
+    "date_jst": "2026-11-04",
+    "logic_tests_passed": 47,
+    "new_tests": 6,
+    "build_syntax_diff_check": "passed",
+    "browser_local": {
+      "widths_px": [
+        390,
+        820
+      ],
+      "passed": [
+        "add dialog file chooser",
+        "mixed daily/fixed/one-day import",
+        "edit name and one-day date",
+        "home and selected weekly date display",
+        "settings entry default fixed"
+      ]
+    },
+    "new_emulator_run": false,
+    "new_real_firebase_run": false,
+    "new_physical_device_run": false,
+    "rules_and_schema_changed": false,
+    "limits": [
+      "no recurrence expansion for one-day; DTSTART only",
+      "ignore times; fixed uses weekly pattern and shared start",
+      "monthly/yearly recurrence requires warning and weekday confirmation"
+    ],
+    "source_commit": "b55ff15f6f0378c12dd62d519e7d7d22ffe33346",
+    "deployment_id": "dpl_CLfPGwihVKf2nxpjwpDB18cwrVVe",
+    "deployed_https_browser": "passed: task dialog ICS chooser, mixed kinds selection, 3 registered tasks in 3 sections; signed-out test origin"
+  },
+  "notification_cancellation": {
+    "date_jst": "2026-11-06",
+    "requested_by_owner": true,
+    "implementation_reverted_locally": true,
+    "source_before_feature": "d12acb89a8a8f591185806f6557dc60f4a680fa0",
+    "history_retained": [
+      "c11b67b70ce69f1abe7edcbe2949deb92b830273",
+      "845b92c3d7bf5cedf168fd7e2f227bfa1599332a"
+    ],
+    "stable_trial_unchanged": true,
+    "cloudflare_resources_created": false,
+    "upstash_resources_created": false,
+    "github_save": "blocked: GitHub API 403 account suspended",
+    "pr_updated": false
+  }
+}
