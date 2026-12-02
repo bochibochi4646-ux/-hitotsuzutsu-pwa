@@ -18,7 +18,7 @@ export class SyncEngine extends EventTarget{
     this.f=await import('../vendor/firebase.js');const f=this.f,app=f.initializeApp(config);
     this.auth=f.initializeAuth(app,{persistence:[f.indexedDBLocalPersistence,f.browserLocalPersistence]});
     this.db=f.initializeFirestore(app,{localCache:f.memoryLocalCache()});
-    f.beforeAuthStateChanged(this.auth,async()=>{await this.beforeScopeChange?.();this.invalidate();});
+    f.beforeAuthStateChanged(this.auth,()=>this.invalidate());
     f.onAuthStateChanged(this.auth,user=>{this.activate(user).catch(e=>this.fail(e));},e=>this.fail(e));
     const resume=()=>{if(globalThis.document?.visibilityState==='hidden')return;this.flush();this.emit('status');};
     globalThis.addEventListener?.('online',resume);globalThis.addEventListener?.('offline',()=>this.emit('status'));globalThis.document?.addEventListener('visibilitychange',resume);

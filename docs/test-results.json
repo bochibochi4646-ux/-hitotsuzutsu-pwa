@@ -2,7 +2,7 @@
   "date_jst": "2026-11-04",
   "base_main": "dbc3a90937c005a363305cdca0fea0e22b611319",
   "logic_and_fake_indexeddb": {
-    "passed": 61,
+    "passed": 47,
     "failed": 0
   },
   "firestore_and_auth_emulators": {
@@ -138,28 +138,19 @@
     "deployment_id": "dpl_CLfPGwihVKf2nxpjwpDB18cwrVVe",
     "deployed_https_browser": "passed: task dialog ICS chooser, mixed kinds selection, 3 registered tasks in 3 sections; signed-out test origin"
   },
-  "notifications": {
+  "notification_cancellation": {
     "date_jst": "2026-11-06",
-    "state": "implemented_and_logic_tested_backend_connection_pending",
-    "default_time": "20:00",
-    "logic_tests_total": 61,
-    "notification_tests": 14,
-    "worker_sql_and_jwt_and_encryption": "tested_in_Node_SQLite_and_WebCrypto_with_mock_transport",
-    "cloudflare_emulator": "not_run",
-    "cloudflare_live": "not_deployed",
-    "new_real_firebase_test": "not_run",
-    "physical_notifications": "not_tested",
-    "pwa_notification_reception": "not_tested",
-    "service_url": null,
-    "static_trial": "separate_preview_only_intended",
+    "requested_by_owner": true,
+    "implementation_reverted_locally": true,
+    "source_before_feature": "d12acb89a8a8f591185806f6557dc60f4a680fa0",
+    "history_retained": [
+      "c11b67b70ce69f1abe7edcbe2949deb92b830273",
+      "845b92c3d7bf5cedf168fd7e2f227bfa1599332a"
+    ],
     "stable_trial_unchanged": true,
-    "rules_changed": false,
-    "production_changed": false,
-    "handoff": "notifications/README.md",
-    "source_commit": "845b92c3d7bf5cedf168fd7e2f227bfa1599332a",
-    "preview_url": "https://hitotsuzutsu-trial-i039y5dqr-nnn-5bf2.vercel.app/",
-    "preview_deployment": "dpl_EE2vnjD5yfmxhWPhK9MKh5sTMCCr",
-    "preview_state": "READY",
-    "browser_smoke": "home/settings boot, 20:00 default, message examples, signed-out disabled controls, offline readiness; no real permission or push"
+    "cloudflare_resources_created": false,
+    "upstash_resources_created": false,
+    "github_save": "blocked: GitHub API 403 account suspended",
+    "pr_updated": false
   }
 }

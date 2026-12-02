@@ -13,7 +13,3 @@ local-evidence/
 artifacts/
 
 .openai/
-
-.secrets/
-.dev.vars*
-.wrangler/

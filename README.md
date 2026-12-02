@@ -1,3 +1,7 @@
+# 現在は端末内保存版（2026-12-02）
+
+自動同期とログインを終了し、既存のタスク/ICS/進捗/設定/PWAを維持。`npm run build` で Firebase を含まない静的 `dist/` を作成する。初回はバックアップと確認付きで旧端末データをコピーする。詳細・手順は [docs/LOCAL_ONLY.md](docs/LOCAL_ONLY.md)。以下は開発履歴を含む旧説明。
+
 # 開発状態について
 
 このブランチはFirebase同期の開発版。現在の公開mainは変更していない。Firebase Consoleの実設定と現行Rulesは確認済み。`firebase-config.js` に実値を入力し、所有者によるRules公開後に接続を有効にした。実FirebaseへのSDK試験12件は成功。実機試験と独立HTTPS試用環境は未完了。GitHub保存とdraft PR #1は作成済み。詳細と再開手順は [HANDOFF.md](./HANDOFF.md) を参照。

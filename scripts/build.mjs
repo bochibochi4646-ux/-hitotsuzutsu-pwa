@@ -1,10 +1,11 @@
-import {build} from 'esbuild';
 import {mkdir,copyFile,rm,readdir,readFile,writeFile} from 'node:fs/promises';
-await mkdir('dist',{recursive:true});for(const entry of await readdir('dist'))await rm('dist/'+entry,{recursive:true,force:true});await mkdir('dist/vendor',{recursive:true});await mkdir('dist/sync',{recursive:true});
-await mkdir('vendor',{recursive:true});
-await build({entryPoints:['sync/firebase-entry.js'],outfile:'vendor/firebase.js',bundle:true,format:'esm',minify:true,target:['safari16','chrome110'],legalComments:'eof'});
-await copyFile('vendor/firebase.js','dist/vendor/firebase.js');
-for(const name of await readdir('.'))if(/\.(js|css|html|png|svg|webmanifest)$/.test(name)||name==='.nojekyll'||name==='_headers')await copyFile(name,`dist/${name}`);
-for(const name of await readdir('sync'))if(name.endsWith('.js')&&name!=='firebase-entry.js')await copyFile(`sync/${name}`,`dist/sync/${name}`);
-const {createHash}=await import('node:crypto');const hash=createHash('sha256');for(const file of ['app.js','storage.js','sync/engine.js','sync/local.js','sync/model.js','sync/ui.js','firebase-config.js','reminder-config.js','reminders.js','reminders-client.js','reminder-sw.js','styles.css','vendor/firebase.js'])hash.update(await readFile(file));const sw=(await readFile('sw.js','utf8')).replace(/const CACHE='[^']+';/,`const CACHE='hitotsuzutsu-independent-${hash.digest('hex').slice(0,16)}';`);await writeFile('dist/sw.js',sw);await writeFile('sw.js',sw);
-console.log('Built independent static PWA in dist/; Firebase connection follows firebase-config.js.');
+import {createHash} from 'node:crypto';
+await mkdir('dist',{recursive:true});
+for(const name of await readdir('dist'))await rm('dist/'+name,{recursive:true,force:true});
+const files=['index.html','app.js','core.js','storage.js','local-data.js','local-ui.js','styles.css','calendar.js','celebration.js','help.js','help.html','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','.nojekyll','_headers','sync/model.js'];
+await mkdir('dist/sync',{recursive:true});
+const hash=createHash('sha256');
+for(const name of files){const bytes=await readFile(name);hash.update(name).update(bytes);await copyFile(name,'dist/'+name);}
+const sw=(await readFile('sw.js','utf8')).replace(/const CACHE='[^']+';/,`const CACHE='hitotsuzutsu-independent-local-${hash.digest('hex').slice(0,16)}';`);
+await writeFile('sw.js',sw);await writeFile('dist/sw.js',sw);
+console.log('Built local-only static PWA in dist/; no Firebase SDK/config/auth/network sync.');
